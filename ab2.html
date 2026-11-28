@@ -217,8 +217,8 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
     <li>Schreibe eine Abfrage, die die <b>Beschreibung</b> und das <b>Erstellungsdatum</b> der <b>3 neuesten Fotos</b> anzeigt – das neueste zuerst.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
-  <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; ORDER BY &lt;Spalte&gt; ASC|DESC LIMIT &lt;Anzahl&gt;;</div></div>
-  <p class="note">Muster: Setze für die Platzhalter die passenden Namen und Werte ein. Wähle ASC oder DESC.</p>
+  <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; ORDER BY &lt;Spalte&gt; DESC LIMIT &lt;Anzahl&gt;;</div></div>
+  <p class="note">Muster: Setze für die Platzhalter die passenden Namen und Werte ein. DESC brauchst du nur, wenn absteigend sortiert werden soll.</p>
   <div class="sub" id="makeBox"></div>
 </section>
 
@@ -281,7 +281,7 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 /* ---------- Daten ---------- */
 const HELP={
   p:{title:'Vorhersage',h:['Tabelle und Spalten bestimmst du wie am Montag. Neu ist ORDER BY: Überlege, ob sich an den Zeilen etwas ändert – oder nur an ihrer Reihenfolge.']},
-  i1:{title:'I1',h:['Vergleiche die erste und die letzte Zeile mit dem Ergebnis aus Aufgabe 1.','DESC steht für descending, ASC für ascending. Was bedeuten die beiden englischen Wörter?'],sol:'DESC sortiert absteigend: der größte Wert zuerst. ASC sortiert aufsteigend: der kleinste Wert zuerst. Gibt man nichts an, wird automatisch aufsteigend (ASC) sortiert – wie in Aufgabe 1.'},
+  i1:{title:'I1',h:['Vergleiche die erste und die letzte Zeile mit dem Ergebnis aus Aufgabe 1.','DESC steht für das englische Wort descending. Was bedeutet es?'],sol:'DESC sortiert absteigend: der größte Wert zuerst. Ohne DESC wird aufsteigend sortiert – wie in Aufgabe 1.'},
   i2:{title:'I2',h:['Schau dir die Anfangsbuchstaben der Städte an.','Was passiert mit Nutzern, die aus derselben Stadt kommen?'],sol:'Texte werden alphabetisch sortiert (A bis Z). Nutzer aus derselben Stadt stehen direkt untereinander.'},
   i3:{title:'I3',h:['Welches Geburtsdatum steht in der ersten Zeile – ein frühes oder ein spätes?','Wer früher geboren ist, ist älter.'],sol:'Datumswerte werden vom frühesten zum spätesten sortiert. Oben steht also der älteste Nutzer.'},
   i4:{title:'I4',h:['Zähle die Zeilen im Ergebnis.','Vergleiche die 5 Nutzer mit den ersten Zeilen von SELECT username, centimeters FROM users; – sind sie nach Größe geordnet?'],sol:'LIMIT 5 zeigt nur die ersten 5 Zeilen des Ergebnisses. Ohne ORDER BY sind das einfach die ersten 5 Datensätze, so wie sie in der Tabelle gespeichert sind – nicht die größten oder kleinsten.'},
@@ -290,7 +290,7 @@ const HELP={
   make:{title:'Aufgabe 4',h:['Die Fotos stehen in der Tabelle photos. Die Spalten für Beschreibung und Erstellungsdatum kennst du aus AB 1.','Sortiere nach dem Erstellungsdatum absteigend (DESC), damit das neueste oben steht. Mit LIMIT 3 bleiben nur die ersten drei Zeilen.'],sol:'SELECT description, created_at FROM photos ORDER BY created_at DESC LIMIT 3;'}
 };
 const INV=[
-  {k:'i1',t:'I1 · Reihenfolge festlegen',sql:'SELECT username, centimeters FROM users ORDER BY centimeters DESC;',q:'Was bewirkt DESC? Zusatz: Ersetze DESC durch ASC. Was ändert sich – und was ist, wenn du gar nichts angibst?'},
+  {k:'i1',t:'I1 · Reihenfolge festlegen',sql:'SELECT username, centimeters FROM users ORDER BY centimeters DESC;',q:'Was bewirkt DESC? Vergleiche mit dem Ergebnis aus Aufgabe 1.'},
   {k:'i2',t:'I2 · Text sortieren',sql:'SELECT username, city FROM users ORDER BY city;',q:'Wie wird Text sortiert? Was fällt bei gleichen Städten auf?'},
   {k:'i3',t:'I3 · Datum sortieren',sql:'SELECT username, birthday FROM users ORDER BY birthday;',q:'Steht oben der älteste oder der jüngste Nutzer? Begründe.'},
   {k:'i4',t:'I4 · Begrenzen',sql:'SELECT username, centimeters FROM users LIMIT 5;',q:'Was bewirkt LIMIT 5? Nach welcher Regel werden die 5 Nutzer ausgewählt?'},
