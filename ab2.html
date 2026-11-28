@@ -284,7 +284,8 @@ const HELP={
   i1:{title:'I1',h:['Vergleiche die erste und die letzte Zeile mit dem Ergebnis aus Aufgabe 1.','DESC steht für descending, ASC für ascending. Was bedeuten die beiden englischen Wörter?'],sol:'DESC sortiert absteigend: der größte Wert zuerst. ASC sortiert aufsteigend: der kleinste Wert zuerst. Gibt man nichts an, wird automatisch aufsteigend (ASC) sortiert – wie in Aufgabe 1.'},
   i2:{title:'I2',h:['Schau dir die Anfangsbuchstaben der Städte an.','Was passiert mit Nutzern, die aus derselben Stadt kommen?'],sol:'Texte werden alphabetisch sortiert (A bis Z). Nutzer aus derselben Stadt stehen direkt untereinander.'},
   i3:{title:'I3',h:['Welches Geburtsdatum steht in der ersten Zeile – ein frühes oder ein spätes?','Wer früher geboren ist, ist älter.'],sol:'Datumswerte werden vom frühesten zum spätesten sortiert. Oben steht also der älteste Nutzer.'},
-  i4:{title:'I4',h:['Zähle die Zeilen im Ergebnis.','Vergleiche mit I1: Welche Nutzer sind übrig geblieben?'],sol:'LIMIT 5 zeigt nur die ersten 5 Zeilen. Zusammen mit ORDER BY … DESC sind das die 5 größten Nutzer. LIMIT steht immer am Ende.'},
+  i4:{title:'I4',h:['Zähle die Zeilen im Ergebnis.','Vergleiche die 5 Nutzer mit den ersten Zeilen von SELECT username, centimeters FROM users; – sind sie nach Größe geordnet?'],sol:'LIMIT 5 zeigt nur die ersten 5 Zeilen des Ergebnisses. Ohne ORDER BY sind das einfach die ersten 5 Datensätze, so wie sie in der Tabelle gespeichert sind – nicht die größten oder kleinsten.'},
+  i5:{title:'I5',h:['Schau dir die Werte in der Spalte centimeters an.','Erst wird sortiert, dann werden die ersten 5 Zeilen genommen.'],sol:'Mit ORDER BY centimeters DESC wird zuerst absteigend sortiert, dann schneidet LIMIT 5 nach fünf Zeilen ab: Es erscheinen die 5 größten Nutzer. LIMIT steht immer am Ende der Abfrage.'},
   mod:{title:'Aufgabe 3',h:['Übernimm die oben dargestellte Abfrage und ändere nur den Teil nach ORDER BY.','Sortiere nach der Spalte username. „Von Z nach A“ heißt absteigend: DESC.'],sol:'SELECT username, centimeters FROM users ORDER BY username DESC;'},
   make:{title:'Aufgabe 4',h:['Die Fotos stehen in der Tabelle photos. Die Spalten für Beschreibung und Erstellungsdatum kennst du aus AB 1.','Sortiere nach dem Erstellungsdatum absteigend (DESC), damit das neueste oben steht. Mit LIMIT 3 bleiben nur die ersten drei Zeilen.'],sol:'SELECT description, created_at FROM photos ORDER BY created_at DESC LIMIT 3;'}
 };
@@ -292,7 +293,8 @@ const INV=[
   {k:'i1',t:'I1 · Reihenfolge festlegen',sql:'SELECT username, centimeters FROM users ORDER BY centimeters DESC;',q:'Was bewirkt DESC? Zusatz: Ersetze DESC durch ASC. Was ändert sich – und was ist, wenn du gar nichts angibst?'},
   {k:'i2',t:'I2 · Text sortieren',sql:'SELECT username, city FROM users ORDER BY city;',q:'Wie wird Text sortiert? Was fällt bei gleichen Städten auf?'},
   {k:'i3',t:'I3 · Datum sortieren',sql:'SELECT username, birthday FROM users ORDER BY birthday;',q:'Steht oben der älteste oder der jüngste Nutzer? Begründe.'},
-  {k:'i4',t:'I4 · Begrenzen',sql:'SELECT username, centimeters FROM users ORDER BY centimeters DESC LIMIT 5;',q:'Was bewirkt LIMIT 5?'}
+  {k:'i4',t:'I4 · Begrenzen',sql:'SELECT username, centimeters FROM users LIMIT 5;',q:'Was bewirkt LIMIT 5? Nach welcher Regel werden die 5 Nutzer ausgewählt?'},
+  {k:'i5',t:'I5 · Sortieren und begrenzen',sql:'SELECT username, centimeters FROM users ORDER BY centimeters DESC LIMIT 5;',q:'Vergleiche mit I4: Welche 5 Nutzer erscheinen jetzt – und warum?'}
 ];
 const CMP=[{k:'3',q:'Aus welcher Tabelle?'},{k:'1',q:'Welche Spalten?'},{k:'2',q:'Reihenfolge in der zweiten Spalte?'},{k:'4',q:'Was bewirkt ORDER BY?'}];
 const Z=[
@@ -507,12 +509,12 @@ function buildPrint(){
     AUS.forEach((a,i)=>{if(!aDone.includes(a))return;const f=(S.aus[a.k]||[]).map(j=>FUN[j]).join(', ')||'–';h+=`<tr><td>A${i+1}: ${esc(a.t)}</td><td>${esc(f)}</td><td style="white-space:pre-wrap">${A(a.k+'b')}</td></tr>`;});h+='</table>';}
   h+=`<h2>Reflexion</h2><div class="ans">${A('refl')}</div>`;
   /* kleine Statistik */
-  const keys=['p','i1','i2','i3','i4','mod','make'];
+  const keys=['p','i1','i2','i3','i4','i5','mod','make'];
   let hTot=0,sTot=0,chg=0;
   const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
   const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
   h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
-  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>A3</th><th>A4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
+  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>I5</th><th>A3</th><th>A4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
   <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
   $('#printView').innerHTML=h;
 }
