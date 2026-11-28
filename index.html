@@ -15,8 +15,9 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden;background:#1E2128;font-family:var(--sans);color:var(--ink)}
-.stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;margin:-450px 0 0 -800px;background:#fff;overflow:hidden;transform-origin:center center}
-.slide{position:absolute;inset:0;padding:40px 64px 100px;display:none;flex-direction:column;gap:22px;font-size:26px;line-height:1.4}
+#wrap{position:absolute;inset:0 0 44px 0;display:flex;align-items:center;justify-content:center}
+.stage{position:relative;flex:none;width:1600px;height:900px;background:#fff;overflow:hidden;transform-origin:center center;box-shadow:0 8px 40px rgba(0,0,0,.45)}
+.slide{position:absolute;inset:0;padding:40px 64px 64px;display:none;flex-direction:column;gap:22px;font-size:26px;line-height:1.4}
 .slide.active{display:flex}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}
 .kicker{margin:0;font-size:20px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
@@ -53,12 +54,14 @@ button{font-family:inherit;cursor:pointer}
 @keyframes pulse{50%{transform:scale(1.04)}}
 .note{font-size:20px;color:var(--muted)}
 .ih{color:var(--r);text-decoration:underline;font-weight:700}
-footer{position:absolute;left:0;right:0;bottom:0;height:76px;padding:0 64px;display:flex;align-items:center;justify-content:space-between;border-top:2px solid #E4E6EA;background:#fff;z-index:5}
-footer .meta{font-size:18px;color:var(--muted);font-weight:600}
-footer .nav{display:flex;align-items:center;gap:10px}
-footer .nav button{width:56px;height:52px;border-radius:12px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center}
-footer .nav button.next{width:120px;background:var(--ink)}
-footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
+.sfoot{position:absolute;left:64px;right:64px;bottom:16px;display:flex;justify-content:space-between;font-size:18px;color:var(--muted)}
+#bar{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:center;gap:10px;background:#0f1a24;color:#c9d4df;font-size:15px}
+#bar button{font:inherit;font-size:15px;color:#e6eef6;background:#25384a;border:1px solid #3a5169;border-radius:6px;padding:4px 14px;cursor:pointer}
+#bar button:hover{background:#2f4a63}
+#bar .dots{display:flex;gap:6px}
+#bar .dots button{padding:4px 10px;min-width:32px}
+#bar .dots button[aria-current="true"]{background:#f0b429;border-color:#f0b429;color:#14202b;font-weight:700}
+button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
 .arrow{display:flex;flex-direction:column;gap:8px}
 .mini{border-collapse:collapse;font-size:21px;background:#fff}
 .mini th,.mini td{border:1.5px solid var(--ink);padding:5px 10px;text-align:left}
@@ -70,6 +73,7 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
 </style>
 </head>
 <body>
+<div id="wrap">
 <div class="stage" id="stage">
 
 <!-- 1 Einstieg -->
@@ -94,6 +98,7 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
       <div class="box frag" style="border-color:var(--r);background:var(--r-t)"><p style="font-weight:700">Aber wie „fragt“ die App die Datenbank nach genau diesen Daten?</p></div>
     </div>
   </div>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>1</span></div>
 </section>
 
 <!-- 2 Was ist SQL -->
@@ -137,6 +142,7 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
     <p><strong>S</strong>tructured <strong>Q</strong>uery <strong>L</strong>anguage – eine <strong>Abfragesprache</strong>. Mit ihr stellen wir der Datenbank Fragen. Die Antwort ist immer eine Tabelle.</p>
   </div>
   <p class="frag" data-step="5" style="font-family:var(--head);font-size:34px;font-weight:700;text-align:center">Heute lernen wir die ersten Anfragen mit SQL.</p>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>2</span></div>
 </section>
 
 <!-- 3 Ablauf -->
@@ -160,6 +166,7 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
       </div></div></div>
     <div class="step"><span class="num">3</span><div><h2>Ein paar Übungen</h2><p>Ihr beantwortet Fragen mit eigenen Abfragen – und überlegt, was die Datenbank noch können müsste.</p></div></div>
   </div>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>3</span></div>
 </section>
 
 <!-- 4 Arbeitsblatt öffnen -->
@@ -179,6 +186,7 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
       </div>
     </div>
   </div>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>4</span></div>
 </section>
 
 <!-- 5 Tipps -->
@@ -209,13 +217,14 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
     </div>
   </div>
   <p class="note" style="text-align:center">Schnell zwischen Arbeitsblatt und InstaHub wechseln: <strong>Strg + Tab</strong></p>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>5</span></div>
 </section>
 
 <!-- 6 Investigate -->
 <section class="slide" data-phase="I">
   <div class="top">
     <div><p class="kicker">Aufgabe 2 · Einzelarbeit</p><h1>Investigate – Untersucht die Abfrage</h1></div>
-    <div class="timer" data-min="7"></div>
+    <div class="timer" data-min="8"></div>
   </div>
   <div class="card" style="background:var(--i-t);flex:1;justify-content:center;padding:36px 44px">
     <ul class="tasks" style="font-size:32px;gap:22px">
@@ -225,13 +234,14 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
     </ul>
   </div>
   <p class="note">Danach sichern wir gemeinsam.</p>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>6</span></div>
 </section>
 
 <!-- 7 Modify & Make -->
 <section class="slide" data-phase="M">
   <div class="top">
     <div><p class="kicker">Aufgabe 3 und 4 · Einzelarbeit</p><h1>Modify und Make – jetzt schreibt ihr selbst</h1></div>
-    <div class="timer" data-min="8"></div>
+    <div class="timer" data-min="11"></div>
   </div>
   <div class="grid2" style="flex:1">
     <div class="card" style="background:var(--m-t)">
@@ -254,13 +264,14 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
   <div class="box" style="border-style:dashed">
     <p style="font-size:23px"><strong>Fertig?</strong> Beginnt mit den <strong>Übungen</strong>.</p>
   </div>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>7</span></div>
 </section>
 
 <!-- 8 Übungen -->
 <section class="slide" data-phase="">
   <div class="top">
     <div><p class="kicker">Übungen · Einzelarbeit</p><h1>Übungen – Antworten aus der Datenbank</h1></div>
-    <div class="timer" data-min="10"></div>
+    <div class="timer" data-min="15"></div>
   </div>
   <div class="card" style="background:var(--panel);flex:1;justify-content:center;padding:32px 44px">
     <ul class="tasks" style="font-size:30px;gap:18px">
@@ -271,6 +282,7 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
     </ul>
   </div>
   <p class="note">Hinweis: Die Namen der Tabellen und Spalten findet ihr unter dem InstaHub-SQL-Eingabefeld.</p>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>8</span></div>
 </section>
 
 <!-- 9 Exit-Ticket -->
@@ -302,23 +314,24 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
   <div class="box" style="background:var(--panel);border-width:0;display:flex;gap:14px;align-items:center">
     <p style="font-size:23px"><strong>Abgabe:</strong> Reiter „Abgabe“ im Arbeitsblatt → <span class="fakebtn">PDF erstellen</span> → PDF auf itslearning hochladen.</p>
   </div>
+<div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 1</span><span>9</span></div>
 </section>
 
-<footer>
-  <p class="meta">SQL mit InstaHub · Stunde 1</p>
-  <div class="nav">
-    <button id="fs" aria-label="Vollbild"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="2.5" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    <button id="prev" aria-label="Zurück"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16181D" stroke-width="3" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-    <span class="count" id="count">1 / 9</span>
-    <button id="next" class="next" aria-label="Weiter"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-  </div>
-</footer>
+
+</div>
+</div>
+
+<div id="bar">
+  <button id="prev" aria-label="Zurück">◀ Zurück</button>
+  <span class="dots" id="dots"></span>
+  <button id="next" aria-label="Weiter oder einblenden">Weiter ▶</button>
+  <button id="fs" aria-label="Vollbild">Vollbild</button>
 </div>
 
 <script>
 (function(){
   var stage=document.getElementById('stage');
-  function fit(){var s=Math.min(window.innerWidth/1600,window.innerHeight/900);stage.style.transform='scale('+s+')';}
+  function fit(){var s=Math.min(window.innerWidth/1600,(window.innerHeight-44)/900);stage.style.transform='scale('+s+')';}
   window.addEventListener('resize',fit);fit();
 
   var slides=[].slice.call(document.querySelectorAll('.slide'));
@@ -340,8 +353,11 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
   function resetSlide(sl){frags(sl).forEach(function(f){f.classList.remove('on');});
     [].forEach.call(sl.querySelectorAll('.sol.shown'),function(s){s.classList.remove('shown');});
     var sb=document.getElementById('solBtn');if(sb&&sl.contains(sb))sb.textContent='Lösungen zeigen';}
-  function show(i){slides[cur].classList.remove('active');cur=i;resetSlide(slides[cur]);slides[cur].classList.add('active');
-    document.getElementById('count').textContent=(cur+1)+' / '+slides.length;}
+  var dots=document.getElementById('dots');
+  slides.forEach(function(s,i){var b=document.createElement('button');b.textContent=String(i+1);b.setAttribute('aria-label','Zu Folie '+(i+1));b.addEventListener('click',function(){show(i);});dots.appendChild(b);});
+  function show(i){i=Math.max(0,Math.min(slides.length-1,i));slides[cur].classList.remove('active');cur=i;resetSlide(slides[cur]);slides[cur].classList.add('active');
+    [].forEach.call(dots.children,function(b,k){b.setAttribute('aria-current',k===cur?'true':'false');});
+    try{history.replaceState(null,'','#folie-'+(cur+1));}catch(e){}}
   function next(){var h=frags(slides[cur]).filter(function(f){return !f.classList.contains('on');})[0];if(h){h.classList.add('on');return;}
     if(cur<slides.length-1)show(cur+1);}
   function prev(){var on=frags(slides[cur]).filter(function(f){return f.classList.contains('on');});
@@ -355,6 +371,7 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
     if(a&&(a.isContentEditable||a.tagName==='INPUT'||a.tagName==='TEXTAREA'))return;
     if(['ArrowRight','PageDown',' '].indexOf(e.key)>=0){e.preventDefault();next();}
     else if(['ArrowLeft','PageUp'].indexOf(e.key)>=0){e.preventDefault();prev();}
+    else if(e.key==='Home'){show(0);}else if(e.key==='End'){show(slides.length-1);}
   });
 
   document.getElementById('solBtn').onclick=function(){var s=slides[cur].querySelectorAll('.sol');var on=!(s[0]&&s[0].classList.contains('shown'));
@@ -377,7 +394,9 @@ footer .count{font-size:20px;font-weight:700;min-width:80px;text-align:center}
     paint();
   });
 
-  show(0);
+  document.addEventListener('click',function(e){var bt=e.target.closest&&e.target.closest('button');if(bt)bt.blur();});
+  var m=/^#folie-(\d+)$/.exec(location.hash||'');
+  show(m?parseInt(m[1],10)-1:0);
 })();
 </script>
 </body>
