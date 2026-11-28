@@ -228,7 +228,7 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <ul style="margin:0;padding-left:22px">
     <li>Beantworte die Fragen mit einer <span style="font-family:var(--mono)">SELECT … FROM …</span>-Abfrage. Notiere jeweils deine Abfrage und deine Antwort.</li>
     <li>Bearbeite alle vier Übungen.</li>
-    <li>Notiere auch, was beim Finden der Antwort mühsam war.</li>
+    <li>Notiere bei Übung 3 und 4 auch, was beim Finden der Antwort mühsam war.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
   <div class="zgrid" id="zList"></div>
@@ -279,6 +279,10 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 
 /* ---------- Daten ---------- */
 const HELP={
+  z1:{title:'Übung 1',h:['Die Reihenfolge der Spalten im Ergebnis bestimmst du selbst: Sie ist genau so wie die Reihenfolge nach SELECT.','Schreibe nach SELECT zuerst city, dann username – getrennt durch ein Komma.'],sol:'SELECT city, username FROM users;'},
+  z2:{title:'Übung 2',h:['Die Fotos stehen in der Tabelle photos. Die Spalten für Beschreibung und Erstellungsdatum findest du unter dem InstaHub-SQL-Eingabefeld.','Schreibe nach SELECT zuerst created_at, dann description.'],sol:'SELECT created_at, description FROM photos;'},
+  z3:{title:'Übung 3',h:['Der echte Name steht in der Tabelle users. Du brauchst die Spalten username und name.','Führe die Abfrage aus und suche in der Spalte username nach reiseknipser_tom. Tipp: Mit Strg + F findest du Text auf der Seite schneller.'],sol:'SELECT username, name FROM users;'},
+  z4:{title:'Übung 4',h:['Die Fotos stehen in der Tabelle photos. Jede Zeile ist ein Foto.','Lass dir eine Spalte der Tabelle photos anzeigen, z. B. description. Die Anzahl der Zeilen ist die Anzahl der Fotos.'],sol:'SELECT description FROM photos;'},
   p:{title:'Vorhersage',h:['Nach SELECT stehen die Spalten, die du sehen willst. Nach FROM steht die Tabelle, aus der sie kommen. Überlege bei den Zeilen: Wird hier irgendetwas ausgewählt oder weggelassen?']},
   i1:{title:'I1',h:['Achte auf die Überschriften der Spalten.','Vergleiche die ersten Zeilen mit dem Ergebnis aus Aufgabe 1: Sind es dieselben Nutzer?'],sol:'Die Spalten stehen in neuer Reihenfolge (zuerst city), die Datensätze bleiben gleich. Die Reihenfolge nach SELECT bestimmt die Reihenfolge der Spalten.'},
   i2:{title:'I2',h:['Zähle die Spalten im Ergebnis.','Vergleiche mit der Tabelle users, die du aus dem Unterricht kennst.'],sol:'* steht für alle Spalten (Attribute) der Tabelle.'},
@@ -295,16 +299,15 @@ const INV=[
 ];
 const CMP=[{k:'3',q:'Aus welcher Tabelle?'},{k:'1',q:'Welche Spalten?'},{k:'2',q:'Wie viele Zeilen?'}];
 const Z=[
-  {k:'z1',t:'Wie heißt der Nutzer mit dem Benutzernamen literaturkorb mit echtem Namen?'},
-  {k:'z2',t:'Wie groß (in cm) ist der Nutzer weltlaeufer?'},
-  {k:'z3',t:'Nenne drei Nutzer (Nutzernamen), die aus Düsseldorf kommen.'},
-  {k:'z4',t:'Wie viele Fotos gibt es in InstaHub insgesamt?'}
+  {k:'z1',t:'Zeige für alle Nutzer die Stadt und den Benutzernamen an – die Stadt soll in der ersten Spalte stehen. Welche Stadt steht in der ersten Zeile?'},
+  {k:'z2',t:'Zeige für alle Fotos zuerst das Erstellungsdatum und danach die Beschreibung an. Welches Datum steht in der ersten Zeile?'},
+  {k:'z3',t:'Wie heißt der Nutzer mit dem Benutzernamen reiseknipser_tom mit echtem Namen?',m:true},
+  {k:'z4',t:'Wie viele Fotos gibt es in InstaHub insgesamt?',m:true}
 ];
 const AUS=[
   {k:'a1',t:'Welcher Benutzername steht alphabetisch an erster Stelle?'},
   {k:'a2',t:'Wie heißt der größte Nutzer und wie groß ist er?'},
-  {k:'a3',t:'In wie vielen verschiedenen Städten wohnen InstaHub-Nutzer?'},
-  {k:'a4',t:'Welche Beschreibung hat das neueste Foto?'}
+  {k:'a4',t:'Welche Beschreibung hat das neueste Foto?',ph:'z. B. alle Fotos nach … ordnen, damit …'}
 ];
 const FUN=['Filtern','Sortieren','Zählen','Gruppieren','Doppelte entfernen','Begrenzen (nur die ersten …)','Rechnen (z. B. Maximum, Durchschnitt)'];
 const TIP=['Nur die Zeilen anzeigen, die eine Bedingung erfüllen – z. B. nur Nutzer aus Berlin.',
@@ -336,26 +339,27 @@ $('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}</h3><p>${es
 <textarea class="code" id="${z.k}q" data-k="${z.k}q" placeholder="SELECT …" style="min-height:52px"></textarea>
 <label class="note" for="${z.k}a" style="font-weight:600;color:var(--ink)">Meine Antwort</label>
 <textarea id="${z.k}a" data-k="${z.k}a" placeholder="Meine Antwort …" style="min-height:44px"></textarea>
-<label class="note" for="${z.k}m" style="font-weight:600;color:var(--ink)">Was war beim Finden der Antwort mühsam?</label>
-<textarea id="${z.k}m" data-k="${z.k}m" placeholder="z. B. lange suchen, zählen, vergleichen …" style="min-height:44px"></textarea></div>`).join('');
+${z.m?`<label class="note" for="${z.k}m" style="font-weight:600;color:var(--ink)">Was war beim Finden der Antwort mühsam?</label>
+<textarea id="${z.k}m" data-k="${z.k}m" placeholder="z. B. lange suchen, zählen, vergleichen …" style="min-height:44px"></textarea>`:''}
+<div class="helps" data-help="${z.k}"></div></div>`).join('');
 
 S.aus=S.aus||{};
 $('#ausList').innerHTML=AUS.map((a,i)=>`<div class="z"><h3>Ausblick ${i+1}</h3><p>${esc(a.t)}</p>
 <p class="note" style="font-weight:600;color:var(--ink)">Welche Funktion würde helfen?</p>
 <div class="fchips" role="group" aria-label="Funktionen für Ausblick ${i+1}">${FUN.map((f,j)=>`<span class="fopt" data-tip="${esc(TIP[j])}"><label><input type="checkbox" aria-description="${esc(TIP[j])}" data-aus="${a.k}" value="${j}" ${(S.aus[a.k]||[]).includes(j)?'checked':''}>${esc(f)}</label></span>`).join('')}</div>
 <label class="note" for="${a.k}b" style="font-weight:600;color:var(--ink)">Was genau soll die Datenbank für dich tun?</label>
-<textarea id="${a.k}b" data-k="${a.k}b" placeholder="z. B. alle Nutzer nach … ordnen, damit …" style="min-height:44px"></textarea></div>`).join('');
+<textarea id="${a.k}b" data-k="${a.k}b" placeholder="${esc(a.ph||'z. B. alle Nutzer nach … ordnen, damit …')}" style="min-height:44px"></textarea></div>`).join('');
 $$('[data-aus]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.aus;S.aus[k]=$$(`[data-aus="${k}"]:checked`).map(x=>+x.value);save();}));
 
 /* Hilfe-Leisten */
-function answerOf(k){if(k==='p')return [S.v.p1,S.v.p2,S.v.p3].join('');return S.v[k]||'';}
+function answerOf(k){if(/^z\d$/.test(k))return S.v[k+'q']||'';if(k==='p')return [S.v.p1,S.v.p2,S.v.p3].join('');return S.v[k]||'';}
 function renderHelps(box){
   const k=box.dataset.help,H=HELP[k],lvl=S.help[k]||0,n=H.h.length;
   let btns='',boxes='';
   H.h.forEach((t,i)=>{btns+=`<button data-hk="${k}" data-lv="${i+1}" ${i>lvl?'disabled':''}>${i<lvl?'✓ ':''}Hilfe ${i+1}</button>`;});
   if(H.sol)btns+=`<button data-sk="${k}" ${lvl<H.h.length&&!S.sol[k]?'disabled title="Erst nach Hilfe 2"':''}>${S.sol[k]?'✓ ':''}Lösung</button>`;
   H.h.forEach((t,i)=>{boxes+=`<div class="helpbox ${i<lvl?'show':''}"><b>Hilfe ${i+1}</b>${esc(t)}</div>`;});
-  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='make'?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
+  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='make'||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
   box.className='';
   box.innerHTML=`<div class="helps">${btns}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:${(lvl||S.sol[k])?'10px':'0'}">${boxes}</div>`;
 }
@@ -500,18 +504,18 @@ function buildPrint(){
   h+=`<h2>Aufgabe 3 – Modify</h2><div class="ans mono">${A('mod')}</div><h2>Aufgabe 4 – Make</h2><div class="ans mono">${A('make')}</div>`;
   const zDone=Z.filter(z=>['q','a','m'].some(s=>(S.v[z.k+s]||'').trim()));
   if(zDone.length){h+=`<h2>Übungen</h2><table><tr><th style="width:27%">Frage</th><th>Meine Abfrage</th><th style="width:20%">Meine Antwort</th><th style="width:22%">Was war mühsam?</th></tr>`;
-    Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td><td style="white-space:pre-wrap">${A(z.k+'m')}</td></tr>`;});h+='</table>';}
+    Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td><td style="white-space:pre-wrap">${z.m?A(z.k+'m'):'–'}</td></tr>`;});h+='</table>';}
   const aDone=AUS.filter(a=>(S.aus[a.k]||[]).length||(S.v[a.k+'b']||'').trim());
   if(aDone.length){h+=`<h2>Ausblick</h2><table><tr><th style="width:34%">Frage</th><th style="width:28%">Hilfreiche Funktion</th><th>Was soll die Datenbank tun?</th></tr>`;
     AUS.forEach((a,i)=>{if(!aDone.includes(a))return;const f=(S.aus[a.k]||[]).map(j=>FUN[j]).join(', ')||'–';h+=`<tr><td>A${i+1}: ${esc(a.t)}</td><td>${esc(f)}</td><td style="white-space:pre-wrap">${A(a.k+'b')}</td></tr>`;});h+='</table>';}
   h+=`<h2>Reflexion</h2><div class="ans">${A('refl')}</div>`;
   /* kleine Statistik */
-  const keys=['p','i1','i2','i3','i4','mod','make'];
+  const keys=['p','i1','i2','i3','i4','mod','make','z1','z2','z3','z4'];
   let hTot=0,sTot=0,chg=0;
   const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
   const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
   h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
-  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>A3</th><th>A4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
+  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>A3</th><th>A4</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
   <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
   $('#printView').innerHTML=h;
 }
