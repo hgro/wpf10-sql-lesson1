@@ -280,6 +280,10 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 
 /* ---------- Daten ---------- */
 const HELP={
+  z1:{title:'Übung 1',h:['Sortiere nach der Spalte username. Ohne DESC steht A oben.','Mit LIMIT 1 bleibt nur die erste Zeile übrig.'],sol:'SELECT username FROM users ORDER BY username LIMIT 1;'},
+  z2:{title:'Übung 2',h:['Du brauchst username und centimeters. Der größte Wert soll oben stehen.','Sortiere mit ORDER BY centimeters DESC und nimm mit LIMIT 1 nur die erste Zeile.'],sol:'SELECT username, centimeters FROM users ORDER BY centimeters DESC LIMIT 1;'},
+  z3:{title:'Übung 3',h:['Das Alter erkennst du an der Spalte birthday. Der jüngste Nutzer ist am spätesten geboren.','Das späteste Datum soll oben stehen: ORDER BY birthday DESC – dazu LIMIT 1.'],sol:'SELECT username, birthday FROM users ORDER BY birthday DESC LIMIT 1;'},
+  z4:{title:'Übung 4',h:['Der kleinste Wert soll oben stehen – also aufsteigend sortieren, ohne DESC.','Mit LIMIT 3 bleiben nur die ersten drei Zeilen übrig.'],sol:'SELECT username, centimeters FROM users ORDER BY centimeters LIMIT 3;'},
   p:{title:'Vorhersage',h:['Tabelle und Spalten bestimmst du wie am Montag. Neu ist ORDER BY: Überlege, ob sich an den Zeilen etwas ändert – oder nur an ihrer Reihenfolge.']},
   i1:{title:'I1',h:['Vergleiche die erste und die letzte Zeile mit dem Ergebnis aus Aufgabe 1.','DESC steht für das englische Wort descending. Was bedeutet es?'],sol:'DESC sortiert absteigend: der größte Wert zuerst. Ohne DESC wird aufsteigend sortiert – wie in Aufgabe 1.'},
   i2:{title:'I2',h:['Schau dir die Anfangsbuchstaben der Städte an.','Was passiert mit Nutzern, die aus derselben Stadt kommen?'],sol:'Texte werden alphabetisch sortiert (A bis Z). Nutzer aus derselben Stadt stehen direkt untereinander.'},
@@ -338,7 +342,8 @@ $('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}</h3><p>${es
 <label class="note" for="${z.k}q" style="font-weight:600;color:var(--ink)">Meine Abfrage</label>
 <textarea class="code" id="${z.k}q" data-k="${z.k}q" placeholder="SELECT …" style="min-height:52px"></textarea>
 <label class="note" for="${z.k}a" style="font-weight:600;color:var(--ink)">Meine Antwort</label>
-<textarea id="${z.k}a" data-k="${z.k}a" placeholder="Meine Antwort …" style="min-height:44px"></textarea></div>`).join('');
+<textarea id="${z.k}a" data-k="${z.k}a" placeholder="Meine Antwort …" style="min-height:44px"></textarea>
+<div class="helps" data-help="${z.k}"></div></div>`).join('');
 
 S.aus=S.aus||{};
 $('#ausList').innerHTML=AUS.map((a,i)=>`<div class="z"><h3>Ausblick ${i+1}</h3><p>${esc(a.t)}</p>
@@ -349,14 +354,14 @@ $('#ausList').innerHTML=AUS.map((a,i)=>`<div class="z"><h3>Ausblick ${i+1}</h3><
 $$('[data-aus]').forEach(c=>c.addEventListener('change',()=>{const k=c.dataset.aus;S.aus[k]=$$(`[data-aus="${k}"]:checked`).map(x=>+x.value);save();}));
 
 /* Hilfe-Leisten */
-function answerOf(k){if(k==='p')return [S.v.p1,S.v.p2,S.v.p3,S.v.p4].join('');return S.v[k]||'';}
+function answerOf(k){if(/^z\d$/.test(k))return S.v[k+'q']||'';if(k==='p')return [S.v.p1,S.v.p2,S.v.p3,S.v.p4].join('');return S.v[k]||'';}
 function renderHelps(box){
   const k=box.dataset.help,H=HELP[k],lvl=S.help[k]||0,n=H.h.length;
   let btns='',boxes='';
   H.h.forEach((t,i)=>{btns+=`<button data-hk="${k}" data-lv="${i+1}" ${i>lvl?'disabled':''}>${i<lvl?'✓ ':''}Hilfe ${i+1}</button>`;});
   if(H.sol)btns+=`<button data-sk="${k}" ${lvl<H.h.length&&!S.sol[k]?'disabled title="Erst nach Hilfe 2"':''}>${S.sol[k]?'✓ ':''}Lösung</button>`;
   H.h.forEach((t,i)=>{boxes+=`<div class="helpbox ${i<lvl?'show':''}"><b>Hilfe ${i+1}</b>${esc(t)}</div>`;});
-  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='make'?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
+  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='make'||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
   box.className='';
   box.innerHTML=`<div class="helps">${btns}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:${(lvl||S.sol[k])?'10px':'0'}">${boxes}</div>`;
 }
@@ -509,12 +514,12 @@ function buildPrint(){
     AUS.forEach((a,i)=>{if(!aDone.includes(a))return;const f=(S.aus[a.k]||[]).map(j=>FUN[j]).join(', ')||'–';h+=`<tr><td>A${i+1}: ${esc(a.t)}</td><td>${esc(f)}</td><td style="white-space:pre-wrap">${A(a.k+'b')}</td></tr>`;});h+='</table>';}
   h+=`<h2>Reflexion</h2><div class="ans">${A('refl')}</div>`;
   /* kleine Statistik */
-  const keys=['p','i1','i2','i3','i4','i5','mod','make'];
+  const keys=['p','i1','i2','i3','i4','i5','mod','make','z1','z2','z3','z4'];
   let hTot=0,sTot=0,chg=0;
   const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
   const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
   h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
-  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>I5</th><th>A3</th><th>A4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
+  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>I5</th><th>A3</th><th>A4</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
   <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
   $('#printView').innerHTML=h;
 }
