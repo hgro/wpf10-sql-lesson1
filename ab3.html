@@ -221,8 +221,8 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; WHERE &lt;Spalte&gt; = &lt;Wert&gt;;</div></div>
   <p class="note">Muster: Setze für die Platzhalter die passenden Namen und Werte ein. Statt <b style="font-family:var(--mono)">=</b> kannst du auch <b style="font-family:var(--mono)">&gt;</b>, <b style="font-family:var(--mono)">&lt;</b> oder <b style="font-family:var(--mono)">&lt;&gt;</b> verwenden. Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</p>
   <div class="sub">
-    <h3>4a · Gleich groß</h3>
-    <p>Schreibe eine Abfrage, die den <b>Benutzernamen</b> und die <b>Stadt</b> aller Nutzer anzeigt, die <b>genau 180 cm</b> groß sind.</p>
+    <h3>4a · Fotos eines Nutzers</h3>
+    <p>Lennard Gehrke (umweltlenni) hat die Nutzer-ID <b>30</b>. Schreibe eine Abfrage, die die <b>Beschreibung</b> und das <b>Erstellungsdatum</b> aller seiner <b>Fotos</b> anzeigt.</p>
     <div id="makeBox" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
   <div class="sub">
@@ -279,16 +279,16 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 /* ---------- Daten ---------- */
 const HELP={
   z1:{title:'Übung 1',h:['Das Geburtsdatum steht in der Spalte birthday der Tabelle users.','Ein Datum schreibt man im Format JJJJ-MM-TT und in Anführungszeichen, also \'2006-10-13\'.'],sol:"SELECT username, birthday FROM users WHERE birthday = '2006-10-13';"},
-  z2:{title:'Übung 2',h:['Die Fotos stehen in der Tabelle photos. Dort gibt es eine Spalte, in der die Nutzer-ID des Besitzers steht: user_id.','Die Bedingung prüft user_id. Die ID ist eine Zahl und steht ohne Anführungszeichen.'],sol:'SELECT description FROM photos WHERE user_id = 30;'},
-  z3:{title:'Übung 3',h:['Das Geschlecht steht in einer eigenen Spalte. Schau dir zuerst an, welche Werte darin stehen, z. B. mit LIMIT 5 – und schreibe den Wert genau so.','Mit LIMIT 10 am Ende der Abfrage bekommst du genau 10 Zeilen. LIMIT steht immer hinter WHERE.'],sol:"SELECT username, gender FROM users WHERE gender = 'male' LIMIT 10;"},
-  z4:{title:'Übung 4',h:['Du brauchst eine Bedingung für das Land und eine Sortierung nach der Spalte name.','Erst wird gefiltert, dann sortiert: WHERE steht vor ORDER BY.'],sol:"SELECT name, city FROM users WHERE country = 'Deutschland' ORDER BY name;"},
+  z2:{title:'Übung 2',h:['Die Kommentare stehen in der Tabelle comments. Der Text eines Kommentars steht in der Spalte body.','In der Spalte photo_id steht, zu welchem Foto ein Kommentar gehört. Die ID ist eine Zahl.'],sol:'SELECT body FROM comments WHERE photo_id = 124;'},
+  z3:{title:'Übung 3',h:['Das Geschlecht steht in der Spalte gender. Die Werte sind englisch: male, female oder diverse.','Mit LIMIT 10 am Ende der Abfrage bekommst du genau 10 Zeilen. LIMIT steht immer hinter WHERE.'],sol:"SELECT username, gender FROM users WHERE gender = 'male' LIMIT 10;"},
+  z4:{title:'Übung 4',h:['Die Likes stehen in der Tabelle likes. In der Spalte photo_id steht, welches Foto geliked wurde.','Lass dir z. B. die Spalte user_id aller Likes für das Foto 126 anzeigen und zähle die Zeilen.'],sol:'SELECT user_id FROM likes WHERE photo_id = 126;'},
   p:{title:'Vorhersage',h:['Tabelle und Spalten bestimmst du wie bisher. Neu ist WHERE: Überlege, welche Zeilen übrig bleiben, wenn nur city = \'Düsseldorf\' gilt – und was dann in der Spalte city steht.']},
   i1:{title:'I1',h:['Vergleiche die Zahlen in der Spalte centimeters. Was haben alle gemeinsam?','Probiere auch < 180 und = 180 aus. Wie ändert sich das Ergebnis?'],sol:'> 180 zeigt nur Nutzer, die größer als 180 cm sind. Mit < und = kann man auf kleiner bzw. genau gleich prüfen. Zahlen stehen ohne Anführungszeichen.'},
   i2:{title:'I2',h:['Lies die Fehlermeldung genau: Wofür hält die Datenbank das Wort Düsseldorf?','Vergleiche mit der Abfrage aus Aufgabe 1: Was fehlt um Düsseldorf herum?'],sol:'Fehler: Die Datenbank hält Düsseldorf für einen Spaltennamen, den es nicht gibt. Texte müssen in Anführungszeichen stehen: \'Düsseldorf\'.'},
   i3:{title:'I3',h:['Kommt im Ergebnis die Stadt Düsseldorf noch vor?','Das Zeichen besteht aus „kleiner“ und „größer“ zusammen. Was könnte das bedeuten?'],sol:'<> bedeutet „ungleich“: Es erscheinen alle Nutzer, die nicht aus Düsseldorf kommen.'},
   mod2:{title:'Aufgabe 3b',h:['Übernimm die oben dargestellte Abfrage und ändere nur den Wert nach dem Gleichheitszeichen.','Text steht in einfachen Anführungszeichen – genau so geschrieben wie in der Datenbank.'],sol:"SELECT username, city FROM users WHERE city = 'Berlin';"},
   mod:{title:'Aufgabe 3a',h:['Übernimm die oben dargestellte Abfrage und ändere nur die Bedingung nach WHERE.','„Kleiner als“ schreibt man mit <. Die Zahl steht ohne Anführungszeichen.'],sol:'SELECT username, centimeters FROM users WHERE centimeters < 160;'},
-  make:{title:'Aufgabe 4a',h:['Nach SELECT stehen die Spalten username und city, nach FROM die Tabelle mit den Nutzern.','Die Bedingung prüft die Spalte centimeters. Eine Zahl steht ohne Anführungszeichen.'],sol:'SELECT username, city FROM users WHERE centimeters = 180;'},
+  make:{title:'Aufgabe 4a',h:['Die Fotos stehen in der Tabelle photos. In der Spalte user_id steht, welchem Nutzer ein Foto gehört.','Die Bedingung prüft user_id. Die ID ist eine Zahl und steht ohne Anführungszeichen.'],sol:'SELECT description, created_at FROM photos WHERE user_id = 30;'},
   make2:{title:'Aufgabe 4b',h:['Das Land steht in einer eigenen Spalte der Tabelle users. Schau unter dem InstaHub-SQL-Eingabefeld nach, wie sie heißt.','„Nicht gleich“ schreibt man mit <> – wie in I3. Deutschland ist ein Text und steht in Anführungszeichen.'],sol:"SELECT name, country FROM users WHERE country <> 'Deutschland';"}
 };
 const INV=[
@@ -299,9 +299,9 @@ const INV=[
 const CMP=[{k:'3',q:'Aus welcher Tabelle?'},{k:'1',q:'Welche Spalten?'},{k:'v',q:'Wert in der zweiten Spalte?'}];
 const Z=[
   {k:'z1',t:'Welche Nutzer haben am 13. Oktober 2006 Geburtstag? Nenne ihre Benutzernamen. Hinweis: Ein Datum steht in der Datenbank im Format JJJJ-MM-TT und in Anführungszeichen, also \'2006-10-13\'.'},
-  {k:'z2',t:'Lennard Gehrke (umweltlenni) hat die Nutzer-ID 30. Zeige die Beschreibungen aller seiner Fotos. Wie viele Fotos sind es?'},
+  {k:'z2',t:'Zeige den Text aller Kommentare zum Foto mit der ID 124. Wie viele Kommentare sind es?'},
   {k:'z3',t:'Zeige Benutzername und Geschlecht von genau 10 männlichen Nutzern. Nenne zwei davon. Hinweis: Verwende LIMIT.'},
-  {k:'z4',t:'Zeige den echten Namen und die Stadt aller Nutzer aus Deutschland – alphabetisch nach dem echten Namen sortiert. Wer steht ganz oben?'}
+  {k:'z4',t:'Wie viele Likes hat das Foto mit der ID 126? Hinweis: Jedes Like ist eine Zeile in der Tabelle likes.'}
 ];
 const AUS=[];
 const FUN=['Filtern','Sortieren','Zählen','Gruppieren','Doppelte entfernen','Begrenzen (nur die ersten …)','Rechnen (z. B. Maximum, Durchschnitt)'];
@@ -492,7 +492,7 @@ function buildPrint(){
   CMP.forEach(c=>{h+=`<tr><td>${esc(c.q)}</td><td style="white-space:pre-wrap">${A('p'+c.k)}</td><td style="text-align:center">${mk(c.k)}</td><td style="white-space:pre-wrap">${A('w'+c.k)}</td></tr>`;});
   h+=`</table><h2>Aufgabe 2 – Investigate</h2>`;
   INV.forEach(x=>{h+=`<div class="q">${esc(x.t)}: <span class="mono">${esc(x.sql)}</span> – ${esc(x.q)}</div><div class="ans">${A(x.k)}</div>`;});
-  h+=`<h2>Aufgabe 3 – Modify</h2><div class="q">3a · kleiner als 160 cm</div><div class="ans mono">${A('mod')}</div><div class="q">3b · Nutzer aus Berlin</div><div class="ans mono">${A('mod2')}</div><h2>Aufgabe 4 – Make</h2><div class="q">4a · genau 180 cm</div><div class="ans mono">${A('make')}</div><div class="q">4b · nicht aus Deutschland</div><div class="ans mono">${A('make2')}</div>`;
+  h+=`<h2>Aufgabe 3 – Modify</h2><div class="q">3a · kleiner als 160 cm</div><div class="ans mono">${A('mod')}</div><div class="q">3b · Nutzer aus Berlin</div><div class="ans mono">${A('mod2')}</div><h2>Aufgabe 4 – Make</h2><div class="q">4a · Fotos von Nutzer 30</div><div class="ans mono">${A('make')}</div><div class="q">4b · nicht aus Deutschland</div><div class="ans mono">${A('make2')}</div>`;
   const zDone=Z.filter(z=>['q','a'].some(s=>(S.v[z.k+s]||'').trim()));
   if(zDone.length){h+=`<h2>Übungen</h2><table><tr><th style="width:32%">Frage</th><th>Meine Abfrage</th><th style="width:28%">Meine Antwort</th></tr>`;
     Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td></tr>`;});h+='</table>';}
