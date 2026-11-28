@@ -221,22 +221,6 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 </section>
 
 </div>
-<div class="panel" id="t-merk" data-label="Merkkasten">
-<!-- Merkkasten -->
-<section class="task" style="border-color:var(--ink)">
-  <h2>Merkkasten – ergänze die Lücken</h2>
-  <div class="gaptext">
-    <p><b style="font-family:var(--mono)">SELECT</b> wählt die <input type="text" data-k="g1" aria-label="Lücke 1"> aus.</p>
-    <p><b style="font-family:var(--mono)">FROM</b> nennt die <input type="text" data-k="g2" aria-label="Lücke 2">, aus der die Daten kommen.</p>
-    <p><b style="font-family:var(--mono)">*</b> steht für <input type="text" data-k="g3" aria-label="Lücke 3">.</p>
-    <p>Das <b style="font-family:var(--mono)">;</b> <input type="text" data-k="g4" aria-label="Lücke 4"> die Abfrage.</p>
-    <p>Das Ergebnis einer Abfrage ist wieder eine <input type="text" data-k="g5" aria-label="Lücke 5">.</p>
-  </div>
-  <div class="bank" id="bank"><span>Tabelle</span><span>Zeilen</span><span>Spalten (Attribute)</span><span>beendet</span><span>alle Spalten</span><span>Datensätze</span><span>startet</span></div>
-  <div class="helps"><button id="bankBtn">Hilfe: Wortspeicher</button><button id="checkGaps">Lücken prüfen</button></div>
-</section>
-
-</div>
 <div class="panel" id="t-zus" data-label="Übungen">
 <!-- Zusatz -->
 <section class="task" style="background:var(--panel)">
@@ -330,7 +314,6 @@ const TIP=['Nur die Zeilen anzeigen, die eine Bedingung erfüllen – z. B. nur 
 'Jeden Wert nur einmal anzeigen – z. B. jede Stadt nur einmal, auch wenn dort viele Nutzer wohnen.',
 'Nur die ersten Zeilen des Ergebnisses anzeigen – z. B. die ersten 5.',
 'Aus vielen Werten einen einzigen berechnen – z. B. den größten Wert oder den Durchschnitt.'];
-const GAPS={g1:[/spalte/,/attribut/],g2:[/tabelle/],g3:[/alle\s*spalte/,/alle\s*attribut/],g4:[/beend/,/abschlie/,/schlie/],g5:[/tabelle/]};
 
 /* ---------- Aufbau ---------- */
 $('#cmpBody').innerHTML=CMP.map(c=>`<tr><td><b>${esc(c.q)}</b></td><td><div class="note" data-mirror="p${c.k}" style="${c.k!=='2'?'font-family:var(--mono)':''};white-space:pre-wrap"></div></td>
@@ -404,7 +387,7 @@ function mirror(){$$('[data-mirror]').forEach(m=>{m.textContent=S.v[m.dataset.mi
 $$('[data-k]').forEach(el=>{
   const k=el.dataset.k;
   if(S.v[k]!=null)el.value=S.v[k];
-  el.addEventListener('input',()=>{S.v[k]=el.value;if(/^g\d$/.test(k))el.classList.remove('right','wrong');mirror();saveSoon();});
+  el.addEventListener('input',()=>{S.v[k]=el.value;mirror();saveSoon();});
   el.addEventListener('change',()=>{S.v[k]=el.value;saveSoon();});
 });
 $$('[data-mark]').forEach(r=>{const k=r.dataset.mark;if(S.mark[k]===r.value)r.checked=true;r.addEventListener('change',()=>{S.mark[k]=r.value;save();if(typeof renderTabs==='function')renderTabs();});});
@@ -440,12 +423,6 @@ $('#lockP').onclick=()=>{
 };
 applyLock();
 
-/* Merkkasten */
-$('#bankBtn').onclick=()=>{const b=$('#bank');if(!b.classList.contains('show')){b.classList.add('show');if(!S.bank){S.bank=true;save();}}else b.classList.remove('show');};
-if(S.bank)$('#bank').classList.add('show');
-function gapOk(k,v){const s=(v||'').toLowerCase();return GAPS[k].some(r=>r.test(s));}
-$('#checkGaps').onclick=()=>{S.gapChecks++;let n=0;Object.keys(GAPS).forEach(k=>{const el=$(`[data-k="${k}"]`);const ok=gapOk(k,el.value);el.classList.toggle('right',ok);el.classList.toggle('wrong',!ok);if(ok)n++;});save();toast(n+' von 5 Lücken richtig');};
-
 /* Navigation */
 
 
@@ -472,7 +449,6 @@ function missingOf(id){
     case 't-a3': return filled('mod')?'':'Schreibe deine Abfrage für Aufgabe 3 auf.';
     case 't-a4': return filled('make')?'':'Schreibe deine Abfrage für Aufgabe 4 auf.';
     case 't-zus':{const m=Z.map((z,i)=>(!filled(z.k+'q')||!(S.v[z.k+'a']||'').trim())?'Ü'+(i+1):'').filter(Boolean);return m.length?'Notiere noch Abfrage und Antwort zu '+m.join(', ')+'.':'';}
-    case 't-merk': return ['g1','g2','g3','g4','g5'].every(k=>(S.v[k]||'').trim())?'':'Fülle alle Lücken im Merkkasten aus.';
     default: return '';
   }
 }
@@ -522,7 +498,6 @@ function buildPrint(){
   h+=`</table><h2>Aufgabe 2 – Investigate</h2>`;
   INV.forEach(x=>{h+=`<div class="q">${esc(x.t)}: <span class="mono">${esc(x.sql)}</span> – ${esc(x.q)}</div><div class="ans">${A(x.k)}</div>`;});
   h+=`<h2>Aufgabe 3 – Modify</h2><div class="ans mono">${A('mod')}</div><h2>Aufgabe 4 – Make</h2><div class="ans mono">${A('make')}</div>`;
-  h+=`<h2>Merkkasten</h2><div class="ans">SELECT wählt die <b>${A('g1')}</b> aus. FROM nennt die <b>${A('g2')}</b>. * steht für <b>${A('g3')}</b>. Das ; <b>${A('g4')}</b> die Abfrage. Das Ergebnis ist wieder eine <b>${A('g5')}</b>.</div>`;
   const zDone=Z.filter(z=>['q','a','m'].some(s=>(S.v[z.k+s]||'').trim()));
   if(zDone.length){h+=`<h2>Übungen</h2><table><tr><th style="width:27%">Frage</th><th>Meine Abfrage</th><th style="width:20%">Meine Antwort</th><th style="width:22%">Was war mühsam?</th></tr>`;
     Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td><td style="white-space:pre-wrap">${A(z.k+'m')}</td></tr>`;});h+='</table>';}
@@ -535,7 +510,7 @@ function buildPrint(){
   let hTot=0,sTot=0,chg=0;
   const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
   const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
-  h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Wortspeicher ${S.bank?'ja':'nein'} · Lücken geprüft ${S.gapChecks}× · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
+  h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
   <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>A3</th><th>A4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
   <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
   $('#printView').innerHTML=h;
