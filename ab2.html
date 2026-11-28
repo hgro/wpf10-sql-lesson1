@@ -456,7 +456,8 @@ function missingOf(id){
 function doneOf(id){if(id==='t-aus')return AUS.some(a=>(S.aus[a.k]||[]).length);if(id==='t-abg')return false;return !missingOf(id);}
 function curIdx(){return Math.max(0,panels.findIndex(p=>p.classList.contains('on')));}
 function blockerBefore(i){for(let j=0;j<i;j++){if(panels[j].id==='t-aus')continue;const m=missingOf(panels[j].id);if(m)return {j,m};}return null;}
-function canOpen(i){if(panels[i].id==='t-abg')return true;return !blockerBefore(i);}
+const TEACH=(()=>{try{return new URLSearchParams(location.search).has('lehrer');}catch(e){return false;}})();
+function canOpen(i){if(TEACH||panels[i].id==='t-abg')return true;return !blockerBefore(i);}
 function dots(pn){if(!pn.dataset.dot)return '';const L=pn.dataset.dot.split(','),C=pn.dataset.col.split(',');return L.map((l,i)=>`<span class="dot" style="background:var(${C[i]})">${l}</span>`).join('');}
 function renderTabs(){
   $('#tabs').innerHTML=panels.map((pn,i)=>{const ok=canOpen(i);
