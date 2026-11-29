@@ -147,6 +147,35 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <nav class="tabs" role="tablist" aria-label="Aufgaben" id="tabs"></nav>
 </header>
 <main>
+<div class="panel" id="t-ein" data-label="Einstieg">
+<!-- Einstieg -->
+<section class="task" style="background:var(--panel)">
+  <div class="task-h"><h2>Einstieg – Können wir das schon?</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div style="display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap">
+    <div style="flex:1;min-width:280px;display:flex;flex-direction:column;gap:8px;background:var(--r-t);border:1.5px solid var(--r);border-radius:12px;padding:14px 16px">
+      <p style="margin:0"><b>Ziel:</b> Genau drei Nutzer aus Düsseldorf (siehe Tabelle).</p>
+      <p style="margin:0">Kopiere <b>deine</b> Abfrage (A, B oder C), führe sie in InstaHub-SQL aus und beantworte: <b>Löst sie unser Problem? Begründe kurz.</b></p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <p class="note" style="margin:0;font-weight:700">Ziel:</p>
+      <table class="cmp" style="width:auto"><tr><th style="font-family:var(--mono)">username</th><th style="font-family:var(--mono)">city</th></tr><tr><td>literaturkorb</td><td>Düsseldorf</td></tr><tr><td>umweltlenni</td><td>Düsseldorf</td></tr><tr><td>modewissenschaftsemma</td><td>Düsseldorf</td></tr></table>
+    </div>
+  </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--p)">A</span>Abfrage A</h3>
+      <div class="sqlrow"><div class="sql">SELECT username, city FROM users LIMIT 3;</div><button class="copy" data-sql="SELECT username, city FROM users LIMIT 3;">Kopieren</button></div>
+    </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--r)">B</span>Abfrage B</h3>
+      <div class="sqlrow"><div class="sql">SELECT username, city FROM users ORDER BY city;</div><button class="copy" data-sql="SELECT username, city FROM users ORDER BY city;">Kopieren</button></div>
+    </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--i)">C</span>Abfrage C</h3>
+      <div class="sqlrow"><div class="sql">SELECT username, city FROM users ORDER BY city LIMIT 3;</div><button class="copy" data-sql="SELECT username, city FROM users ORDER BY city LIMIT 3;">Kopieren</button></div>
+    </div>
+</section>
+
+</div>
 <div class="panel" id="t-a1" data-label="Aufgabe 1" data-dot="P,R" data-col="--p,--r">
 <!-- Aufgabe 1 -->
 <p class="note">Heute arbeitest du alle Aufgaben allein durch – auch Aufgabe 1. Dein Stand wird automatisch in diesem Browser gespeichert.</p>
@@ -476,7 +505,7 @@ function missingOf(id){
     default: return '';
   }
 }
-function doneOf(id){if(id==='t-aus')return AUS.some(a=>(S.aus[a.k]||[]).length);if(id==='t-abg')return false;return !missingOf(id);}
+function doneOf(id){if(id==='t-ein')return false;if(id==='t-aus')return AUS.some(a=>(S.aus[a.k]||[]).length);if(id==='t-abg')return false;return !missingOf(id);}
 function curIdx(){return Math.max(0,panels.findIndex(p=>p.classList.contains('on')));}
 function blockerBefore(i){for(let j=0;j<i;j++){if(panels[j].id==='t-aus')continue;const m=missingOf(panels[j].id);if(m)return {j,m};}return null;}
 const TEACH=(()=>{try{return new URLSearchParams(location.search).has('lehrer');}catch(e){return false;}})();
