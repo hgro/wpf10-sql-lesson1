@@ -97,12 +97,19 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 .ihlink{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:14.5px;font-weight:600;color:var(--r);text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:32px}
 .ihlink:hover{color:#16518A}
 .task-h .ihlink{margin-left:auto}
-#t-a4 .sql,#t-a4 .helpbox,.nocopy,#t-a3 .helpbox{user-select:none;-webkit-user-select:none}
+#t-a4 .helpbox,.nocopy,#t-a3 .helpbox{user-select:none;-webkit-user-select:none}
 .pt{border-collapse:collapse;min-width:100%}
 .pt th,.pt td{border:1.5px solid var(--ink);padding:6px;min-width:150px}
 .pt th{background:var(--p-t)}
 .pt th input{font-family:var(--mono);font-weight:700;font-size:15px;padding:6px 8px;border-radius:6px}
 .pt td{color:#8A909A;text-align:center;height:34px;background:#fff}
+.xt th,.xt td{min-width:120px}
+.xt .xcorner{min-width:0;width:90px;background:#F4F5F7;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);text-align:center}
+.xt th{font-family:var(--mono);font-size:15px}
+.xt td{color:var(--ink);font-size:15px}
+.xl{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.xl input{width:20px;height:20px;accent-color:#B42318;cursor:pointer}
+.xt th.gone span,.xt td.gone,.xt tr.gone td:not(.xcorner){text-decoration:line-through;text-decoration-color:#B42318;text-decoration-thickness:2px;color:#9AA0A8;background:#FBEAEA}
 .pt td.pvcell{padding:4px}.pt td input{font-weight:600;font-size:15px;padding:6px 8px;border-radius:6px;color:var(--ink)}
 .fchips{display:flex;flex-wrap:wrap;gap:6px}
 .fchips label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid #8A909A;border-radius:999px;background:#fff;font-weight:600;font-size:15px;cursor:pointer}
@@ -148,18 +155,17 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <ul style="margin:0;padding-left:22px">
     <li>Lies die nachfolgend angegebene SQL-Abfrage.</li>
     <li><b>Führe sie noch nicht aus!</b></li>
-    <li>Gib deine Vorhersage an: Wie sieht die Ergebnistabelle aus?</li>
+    <li>Gib deine Vorhersage an: Welche <b>Spalten</b> und welche <b>Datensätze</b> fallen weg?</li>
   </ul>
   <div class="sqlrow"><div class="sql">SELECT username, city FROM users WHERE city = &#39;Düsseldorf&#39;;</div></div>
   <p class="note">Neu ist der Teil ab <b style="font-family:var(--mono)">WHERE</b>.</p>
   <div class="sub">
-    <p style="font-weight:600">Meine vorhergesagte Ergebnistabelle</p>
-    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><label for="p3">Die Daten kommen aus der Tabelle:</label><input type="text" id="p3" data-k="p3" class="code" style="width:220px" placeholder="Tabellenname" autocomplete="off" spellcheck="false"></div>
-    <div style="overflow-x:auto"><table class="pt" aria-label="Vorhergesagte Ergebnistabelle"><thead><tr id="colRow"></tr></thead><tbody id="ptBody"></tbody></table></div>
-    <p class="note">Trage in die Kopfzeile die Namen der Spalten ein. Trage in die zweite Spalte den Wert ein, der dort im Ergebnis steht.</p>
+    <p style="font-weight:600">Ausschnitt aus der Tabelle <span style="font-family:var(--mono)">users</span></p>
+    <div style="overflow-x:auto"><table class="pt xt" aria-label="Ausschnitt aus der Tabelle users"><thead><tr id="xHead"></tr></thead><tbody id="xBody"></tbody></table></div>
+    <p class="note">Kreuze an, welche Spalten und welche Datensätze im Ergebnis <b>wegfallen</b>. Was du ankreuzt, wird durchgestrichen.</p>
     <div class="helps" data-help="p" data-levels="1"></div>
   </div>
-  <div class="stop">Wenn alle Felder ausgefüllt sind: <b>Vorhersage abgeben</b>. Danach kannst du sie nicht mehr ändern – erst dann geht es mit Run weiter.</div>
+  <div class="stop">Wenn du fertig angekreuzt hast: <b>Vorhersage abgeben</b>. Danach kannst du sie nicht mehr ändern – erst dann geht es mit Run weiter.</div>
   <div><button class="solid" id="lockP">Vorhersage abgeben</button></div>
 </section>
 
@@ -170,7 +176,7 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
     <ol style="margin:0;padding-left:22px">
       <li>Öffne in InstaHub die Seite „SQL“ (Link oben rechts).</li>
       <li>Kopiere die Abfrage und füge sie dort ein (Strg + V).</li>
-      <li>Klicke auf „Ausführen“ und vergleiche mit deiner Vorhersage.</li>
+      <li>Klicke auf „Ausführen“ und vergleiche mit deiner Vorhersage: Welche Spalten siehst du? Sind die drei Nutzer aus dem Ausschnitt dabei? (Tipp: Strg + F)</li>
     </ol>
     <div class="sqlrow"><div class="sql">SELECT username, city FROM users WHERE city = &#39;Düsseldorf&#39;;</div><button class="copy" data-sql="SELECT username, city FROM users WHERE city = &#39;Düsseldorf&#39;;">Kopieren</button></div>
     <table class="cmp">
@@ -211,6 +217,12 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
     <div class="sqlrow nocopy"><div class="sql">SELECT username, city FROM users WHERE city = &#39;Düsseldorf&#39;;</div></div>
     <div id="mod2Box" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
+  <div class="sub" style="border:1.5px dashed var(--m)">
+    <h3>3c · Zusatz (freiwillig): Datum</h3>
+    <p>Die Abfrage zeigt alle Nutzer, die <b>nach</b> dem 1. Januar 2008 geboren sind. Verändere sie so, dass nur die Nutzer angezeigt werden, die <b>vor dem 1. Januar 2006</b> geboren sind.</p>
+    <div class="sqlrow nocopy"><div class="sql">SELECT username, birthday FROM users WHERE birthday &gt; &#39;2008-01-01&#39;;</div></div>
+    <div id="mod3Box" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
 </section>
 
 </div>
@@ -221,14 +233,21 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; WHERE &lt;Spalte&gt; = &lt;Wert&gt;;</div></div>
   <p class="note">Muster: Setze für die Platzhalter die passenden Namen und Werte ein. Statt <b style="font-family:var(--mono)">=</b> kannst du auch <b style="font-family:var(--mono)">&gt;</b>, <b style="font-family:var(--mono)">&lt;</b> oder <b style="font-family:var(--mono)">&lt;&gt;</b> verwenden. Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</p>
   <div class="sub">
-    <h3>4a · Fotos eines Nutzers</h3>
-    <p>Lennard Gehrke (umweltlenni) hat die Nutzer-ID <b>30</b>. Schreibe eine Abfrage, die die <b>Beschreibung</b> und das <b>Erstellungsdatum</b> aller seiner <b>Fotos</b> anzeigt.</p>
+    <h3>4a · Nutzer per E-Mail finden</h3>
+    <p>Schreibe eine Abfrage, die den <b>echten Namen</b> und die <b>E-Mail-Adresse</b> des Nutzers mit der E-Mail-Adresse <span style="font-family:var(--mono)">riesenlichtfaenger@instahub.test</span> anzeigt.</p>
     <div id="makeBox" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
   <div class="sub">
     <h3>4b · Nicht aus Deutschland</h3>
     <p>Schreibe eine Abfrage, die den <b>echten Namen</b> und das <b>Land</b> aller Nutzer anzeigt, die <b>nicht aus Deutschland</b> kommen.</p>
     <div id="make2Box" style="display:flex;flex-direction:column;gap:12px"></div>
+  </div>
+  <div class="sub">
+    <h3>4c · Nicht aus Deutschland, aber nur fünf Vorschläge</h3>
+    <p>Wie 4b – aber jetzt sollen nur <b>5 Nutzer</b> angezeigt werden, die nicht aus Deutschland kommen: <b>echter Name</b> und <b>Land</b>.</p>
+    <p class="note" style="color:var(--ink)"><b>Hinweis:</b> LIMIT steht ganz am Ende der Abfrage:</p>
+    <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; WHERE &lt;Bedingung&gt; LIMIT &lt;Anzahl&gt;;</div></div>
+    <div id="make3Box" style="display:flex;flex-direction:column;gap:12px"></div>
   </div>
 </section>
 
@@ -264,7 +283,7 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 
 <script>
 {
-const KEY='ab3-sql-where-v2';
+const KEY='ab3-sql-where-v3';
 let S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
 S.v=S.v||{};S.help=S.help||{};S.sol=S.sol||{};S.solSnap=S.solSnap||{};S.copies=S.copies||0;S.mark=S.mark||{};S.gapChecks=S.gapChecks||0;
@@ -282,13 +301,15 @@ const HELP={
   z2:{title:'Übung 2',h:['Die Kommentare stehen in der Tabelle comments. Der Text eines Kommentars steht in der Spalte body.','In der Spalte photo_id steht, zu welchem Foto ein Kommentar gehört. Die ID ist eine Zahl.'],sol:'SELECT body FROM comments WHERE photo_id = 124;'},
   z3:{title:'Übung 3',h:['Das Geschlecht steht in der Spalte gender. Die Werte sind englisch: male, female oder diverse.','Mit LIMIT 10 am Ende der Abfrage bekommst du genau 10 Zeilen. LIMIT steht immer hinter WHERE.'],sol:"SELECT username, gender FROM users WHERE gender = 'male' LIMIT 10;"},
   z4:{title:'Übung 4',h:['Die Likes stehen in der Tabelle likes. In der Spalte photo_id steht, welches Foto geliked wurde.','Lass dir z. B. die Spalte user_id aller Likes für das Foto 126 anzeigen und zähle die Zeilen.'],sol:'SELECT user_id FROM likes WHERE photo_id = 126;'},
-  p:{title:'Vorhersage',h:['Tabelle und Spalten bestimmst du wie bisher. Neu ist WHERE: Überlege, welche Zeilen übrig bleiben, wenn nur city = \'Düsseldorf\' gilt – und was dann in der Spalte city steht.']},
+  p:{title:'Vorhersage',h:['SELECT bestimmt, welche Spalten übrig bleiben. Neu ist WHERE: Es bestimmt, welche Datensätze übrig bleiben.']},
   i1:{title:'I1',h:['Vergleiche die Zahlen in der Spalte centimeters. Was haben alle gemeinsam?','Probiere auch < 180 und = 180 aus. Wie ändert sich das Ergebnis?'],sol:'> 180 zeigt nur Nutzer, die größer als 180 cm sind. Mit < und = kann man auf kleiner bzw. genau gleich prüfen. Zahlen stehen ohne Anführungszeichen.'},
-  i2:{title:'I2',h:['Lies die Fehlermeldung genau: Wofür hält die Datenbank das Wort Düsseldorf?','Vergleiche mit der Abfrage aus Aufgabe 1: Was fehlt um Düsseldorf herum?'],sol:'Fehler: Die Datenbank hält Düsseldorf für einen Spaltennamen, den es nicht gibt. Texte müssen in Anführungszeichen stehen: \'Düsseldorf\'.'},
+  i2:{title:'I2',h:['Lies die Fehlermeldung genau: Wofür hält die Datenbank das Wort Düsseldorf? (column = Spalte)','Vergleiche mit der Abfrage aus Aufgabe 1: Was fehlt um Düsseldorf herum?'],sol:'Fehler: Die Datenbank hält Düsseldorf für einen Spaltennamen, den es nicht gibt. Texte müssen in Anführungszeichen stehen: \'Düsseldorf\'.'},
   i3:{title:'I3',h:['Kommt im Ergebnis die Stadt Düsseldorf noch vor?','Das Zeichen besteht aus „kleiner“ und „größer“ zusammen. Was könnte das bedeuten?'],sol:'<> bedeutet „ungleich“: Es erscheinen alle Nutzer, die nicht aus Düsseldorf kommen.'},
+  mod3:{title:'Aufgabe 3c',h:['Ein Datum steht im Format JJJJ-MM-TT in Anführungszeichen. Ein früheres Datum gilt als „kleiner“.','Du musst zwei Dinge ändern: das Vergleichszeichen und das Datum.'],sol:"SELECT username, birthday FROM users WHERE birthday < '2006-01-01';"},
   mod2:{title:'Aufgabe 3b',h:['Übernimm die oben dargestellte Abfrage und ändere nur den Wert nach dem Gleichheitszeichen.','Text steht in einfachen Anführungszeichen – genau so geschrieben wie in der Datenbank.'],sol:"SELECT username, city FROM users WHERE city = 'Berlin';"},
   mod:{title:'Aufgabe 3a',h:['Übernimm die oben dargestellte Abfrage und ändere nur die Bedingung nach WHERE.','„Kleiner als“ schreibt man mit <. Die Zahl steht ohne Anführungszeichen.'],sol:'SELECT username, centimeters FROM users WHERE centimeters < 160;'},
-  make:{title:'Aufgabe 4a',h:['Die Fotos stehen in der Tabelle photos. In der Spalte user_id steht, welchem Nutzer ein Foto gehört.','Die Bedingung prüft user_id. Die ID ist eine Zahl und steht ohne Anführungszeichen.'],sol:'SELECT description, created_at FROM photos WHERE user_id = 30;'},
+  make:{title:'Aufgabe 4a',h:['Nach SELECT stehen die Spalten für den echten Namen und die E-Mail-Adresse, nach FROM die Tabelle mit den Nutzern.','Die Bedingung prüft die Spalte email. Die E-Mail-Adresse ist ein Text und steht deshalb in Anführungszeichen.'],sol:"SELECT name, email FROM users WHERE email = 'riesenlichtfaenger@instahub.test';"},
+  make3:{title:'Aufgabe 4c',h:['Übernimm deine Abfrage aus 4b – mit dem Knopf „Meine Abfrage kopieren“.','Ergänze am Ende, direkt vor dem Semikolon, LIMIT 5.'],sol:"SELECT name, country FROM users WHERE country <> 'Deutschland' LIMIT 5;"},
   make2:{title:'Aufgabe 4b',h:['Das Land steht in einer eigenen Spalte der Tabelle users. Schau unter dem InstaHub-SQL-Eingabefeld nach, wie sie heißt.','„Nicht gleich“ schreibt man mit <> – wie in I3. Deutschland ist ein Text und steht in Anführungszeichen.'],sol:"SELECT name, country FROM users WHERE country <> 'Deutschland';"}
 };
 const INV=[
@@ -296,7 +317,7 @@ const INV=[
   {k:'i2',t:'I2 · Ohne Anführungszeichen',sql:'SELECT username, city FROM users WHERE city = Düsseldorf;',q:'Was sagt die Fehlermeldung? Warum braucht Text Anführungszeichen?'},
   {k:'i3',t:'I3 · Ein neues Zeichen',sql:"SELECT username, city FROM users WHERE city <> 'Düsseldorf';",q:'Was bedeutet <> ?'}
 ];
-const CMP=[{k:'3',q:'Aus welcher Tabelle?'},{k:'1',q:'Welche Spalten?'},{k:'v',q:'Wert in der zweiten Spalte?'}];
+const CMP=[{k:'c',q:'Welche Spalten fallen weg?'},{k:'r',q:'Welche Datensätze fallen weg?'}];
 const Z=[
   {k:'z1',t:'Welche Nutzer haben am 13. Oktober 2006 Geburtstag? Nenne ihre Benutzernamen. Hinweis: Ein Datum steht in der Datenbank im Format JJJJ-MM-TT und in Anführungszeichen, also \'2006-10-13\'.'},
   {k:'z2',t:'Zeige den Text aller Kommentare zum Foto mit der ID 124. Wie viele Kommentare sind es?'},
@@ -314,7 +335,7 @@ const TIP=['Nur die Zeilen anzeigen, die eine Bedingung erfüllen – z. B. nur 
 'Aus vielen Werten einen einzigen berechnen – z. B. den größten Wert oder den Durchschnitt.'];
 
 /* ---------- Aufbau ---------- */
-$('#cmpBody').innerHTML=CMP.map(c=>`<tr><td><b>${esc(c.q)}</b></td><td><div class="note" data-mirror="p${c.k}" style="${(c.k==='1'||c.k==='3')?'font-family:var(--mono)':''};white-space:pre-wrap"></div></td>
+$('#cmpBody').innerHTML=CMP.map(c=>`<tr><td><b>${esc(c.q)}</b></td><td><div class="note" data-mirror="p${c.k}" style="${'font-family:var(--mono)'};white-space:pre-wrap"></div></td>
 <td><div class="mark" role="radiogroup" aria-label="Vergleich ${c.k}"><label class="y"><input type="radio" name="m${c.k}" value="y" data-mark="${c.k}">✓</label><label class="n"><input type="radio" name="m${c.k}" value="n" data-mark="${c.k}">✗</label></div></td>
 <td><textarea data-k="w${c.k}" aria-label="Warum ${c.k}" style="min-height:60px"></textarea></td></tr>`).join('');
 
@@ -326,12 +347,20 @@ $('#invList').innerHTML=INV.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3>
 $('#modBox').innerHTML=`<div><label for="mod">Meine Abfrage</label><textarea class="code" id="mod" data-k="mod" placeholder="SELECT …"></textarea></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="mod">Meine Abfrage kopieren</button></div>
 <div class="helps" data-help="mod"></div>`;
+$('#mod3Box').innerHTML=`<div><label for="mod3">Meine Abfrage</label><textarea class="code" id="mod3" data-k="mod3" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="mod3">Meine Abfrage kopieren</button></div>
+<div class="helps" data-help="mod3"></div>`;
 $('#mod2Box').innerHTML=`<div><label for="mod2">Meine Abfrage</label><textarea class="code" id="mod2" data-k="mod2" placeholder="SELECT …"></textarea></div>
 <div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="mod2">Meine Abfrage kopieren</button></div>
 <div class="helps" data-help="mod2"></div>`;
 $('#makeBox').innerHTML=`<div><label for="make">Meine Abfrage</label><textarea class="code" id="make" data-k="make" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="make">Meine Abfrage kopieren</button></div>
 <div class="helps" data-help="make"></div>`;
+$('#make3Box').innerHTML=`<div><label for="make3">Meine Abfrage</label><textarea class="code" id="make3" data-k="make3" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="make3">Meine Abfrage kopieren</button></div>
+<div class="helps" data-help="make3"></div>`;
 $('#make2Box').innerHTML=`<div><label for="make2">Meine Abfrage</label><textarea class="code" id="make2" data-k="make2" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="make2">Meine Abfrage kopieren</button></div>
 <div class="helps" data-help="make2"></div>`;
 
 $('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}</h3><p>${esc(z.t)}</p>
@@ -344,14 +373,14 @@ $('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}</h3><p>${es
 S.aus=S.aus||{};
 
 /* Hilfe-Leisten */
-function answerOf(k){if(/^z\d$/.test(k))return S.v[k+'q']||'';if(k==='p')return [S.v.p1,S.v.pv,S.v.p3].join('');return S.v[k]||'';}
+function answerOf(k){if(/^z\d$/.test(k))return S.v[k+'q']||'';if(k==='p')return [S.v.pc,S.v.pr].join('');return S.v[k]||'';}
 function renderHelps(box){
   const k=box.dataset.help,H=HELP[k],lvl=S.help[k]||0,n=H.h.length;
   let btns='',boxes='';
   H.h.forEach((t,i)=>{btns+=`<button data-hk="${k}" data-lv="${i+1}" ${i>lvl?'disabled':''}>${i<lvl?'✓ ':''}Hilfe ${i+1}</button>`;});
   if(H.sol)btns+=`<button data-sk="${k}" ${lvl<H.h.length&&!S.sol[k]?'disabled title="Erst nach Hilfe 2"':''}>${S.sol[k]?'✓ ':''}Lösung</button>`;
   H.h.forEach((t,i)=>{boxes+=`<div class="helpbox ${i<lvl?'show':''}"><b>Hilfe ${i+1}</b>${esc(t)}</div>`;});
-  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='mod2'||k==='make'||k==='make2'||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
+  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='mod2'||k==='mod3'||k==='make'||k==='make2'||k==='make3'||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
   box.className='';
   box.innerHTML=`<div class="helps">${btns}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:${(lvl||S.sol[k])?'10px':'0'}">${boxes}</div>`;
 }
@@ -389,29 +418,33 @@ $$('[data-k]').forEach(el=>{
 $$('[data-mark]').forEach(r=>{const k=r.dataset.mark;if(S.mark[k]===r.value)r.checked=true;r.addEventListener('change',()=>{S.mark[k]=r.value;save();if(typeof renderTabs==='function')renderTabs();});});
 mirror();
 
-/* Vorhergesagte Tabelle */
-if(!Array.isArray(S.cols)||S.cols.length!==2)S.cols=['',''];
-function syncCols(){S.v.p1=S.cols.map(c=>c.trim()).filter(Boolean).join(', ');mirror();}
-function renderCols(){
-  const lk=!!S.pLocked;
-  $('#colRow').innerHTML=S.cols.map((c,i)=>`<th><input type="text" class="pcol" data-i="${i}" value="${esc(c)}" placeholder="Spalte ${i+1}" aria-label="Spalte ${i+1}" autocomplete="off" spellcheck="false" ${lk?'readonly':''}></th>`).join('');
-  $('#ptBody').innerHTML=`<tr><td>…</td><td class="pvcell"><input type="text" class="pval" value="${esc(S.v.pv||'')}" placeholder="Wert" aria-label="Wert in der zweiten Spalte" autocomplete="off" spellcheck="false" ${lk?'readonly':''}></td></tr>`+[0,1].map(()=>'<tr><td>…</td><td>…</td></tr>').join('');
-  $$('.pcol').forEach(inp=>inp.addEventListener('input',()=>{S.cols[+inp.dataset.i]=inp.value;syncCols();saveSoon();}));
-  $('.pval').addEventListener('input',e=>{S.v.pv=e.target.value;mirror();saveSoon();});
+/* Vorhersage: Spalten und Datensätze streichen */
+const XC=['username','name','city'];
+const XR=[['literaturkorb','Florian Hesse','Düsseldorf'],['musikriese','Levin Baumann','Berlin'],['umweltlenni','Lennard Gehrke','Düsseldorf']];
+if(!Array.isArray(S.xc)||S.xc.length!==3)S.xc=[false,false,false];
+if(!Array.isArray(S.xr)||S.xr.length!==3)S.xr=[false,false,false];
+function syncX(){
+  const c=XC.filter((n,i)=>S.xc[i]),rr=XR.filter((x,i)=>S.xr[i]).map(x=>x[0]);
+  S.v.pc=c.length?c.join(', '):'keine';S.v.pr=rr.length?rr.join(', '):'keine';mirror();
 }
-renderCols();syncCols();
+function renderX(){
+  const lk=!!S.pLocked;
+  $('#xHead').innerHTML='<th class="xcorner">fällt weg?</th>'+XC.map((n,i)=>`<th class="${S.xc[i]?'gone':''}"><label class="xl"><input type="checkbox" data-xc="${i}" ${S.xc[i]?'checked':''} ${lk?'disabled':''}><span>${n}</span></label></th>`).join('');
+  $('#xBody').innerHTML=XR.map((row,j)=>`<tr class="${S.xr[j]?'gone':''}"><td class="xcorner"><label class="xl"><input type="checkbox" data-xr="${j}" ${S.xr[j]?'checked':''} ${lk?'disabled':''} aria-label="Datensatz ${row[0]} fällt weg"></label></td>`+row.map((v,i)=>`<td class="${S.xc[i]?'gone':''}">${esc(v)}</td>`).join('')+'</tr>').join('');
+  $$('[data-xc]').forEach(c=>c.addEventListener('change',()=>{S.xc[+c.dataset.xc]=c.checked;syncX();renderX();save();}));
+  $$('[data-xr]').forEach(c=>c.addEventListener('change',()=>{S.xr[+c.dataset.xr]=c.checked;syncX();renderX();save();}));
+}
+renderX();syncX();
 
 /* Vorhersage sperren */
 function applyLock(){
   const locked=!!S.pLocked;
-  ['p3'].forEach(k=>{$('#'+k).readOnly=locked;});renderCols();
+  renderX();
   $('#lockP').disabled=locked;$('#lockP').textContent=locked?'Vorhersage abgegeben ✓':'Vorhersage abgeben';
   $('#runLock').style.display=locked?'none':'block';$('#runBody').style.display=locked?'flex':'none';
 }
 $('#lockP').onclick=()=>{
-  if(!(S.v.p3||'').trim()){toast('Trage den Tabellennamen ein.');return;}
-  if(S.cols.some(c=>!c.trim())){toast('Trage beide Spaltennamen ein.');return;}
-  if(!(S.v.pv||'').trim()){toast('Trage den Wert in die zweite Spalte ein.');return;}
+  if(!S.xc.some(Boolean)&&!S.xr.some(Boolean)){toast('Kreuze an, welche Spalten und Datensätze wegfallen.');return;}
   S.pLocked=true;S.pLockedAt=Date.now();save();applyLock();if(typeof renderTabs==='function')renderTabs();toast('Vorhersage abgegeben – weiter mit Run.');
   $('#runSec').scrollIntoView({behavior:'smooth',block:'start'});
 };
@@ -423,10 +456,6 @@ applyLock();
 
 
 /* Aufgabe 4: selbst tippen – Einfügen gesperrt; die eigene Abfrage darf kopiert werden */
-{const a4=$('#t-a4');const no=e=>{e.preventDefault();toast('In Aufgabe 4 bitte selbst tippen – Einfügen ist hier gesperrt.');};
- ['paste','drop'].forEach(ev=>a4.addEventListener(ev,no));
- ['copy','cut','dragstart'].forEach(ev=>a4.addEventListener(ev,e=>{if(e.target&&(e.target.id==='make'||e.target.id==='make2'))return;no(e);}));
- a4.addEventListener('beforeinput',e=>{if(/insertFromPaste|insertFromDrop|insertReplacementText/.test(e.inputType))no(e);});}
 
 /* Aufgabe 3: vorgegebene Abfrage, Hilfen und Lösung nicht kopierbar */
 {const no=e=>{e.preventDefault();toast('Diese Abfrage bitte selbst abtippen.');};
@@ -439,10 +468,10 @@ function filled(k){return (S.v[k]||'').trim().length>=3;}
 function missingOf(id){
   switch(id){
     case 't-a1': if(!S.pLocked)return 'Gib zuerst deine Vorhersage ab (Aufgabe 1a).';
-      if(!CMP.every(c=>S.mark[c.k]))return 'Markiere in Aufgabe 1b alle drei Zeilen mit ✓ oder ✗.';return '';
+      if(!CMP.every(c=>S.mark[c.k]))return 'Markiere in Aufgabe 1b beide Zeilen mit ✓ oder ✗.';return '';
     case 't-a2':{const m=INV.filter(x=>!filled(x.k)).map(x=>x.k.toUpperCase());return m.length?'Notiere noch deine Beobachtung zu '+m.join(', ')+'.':'';}
     case 't-a3': return !filled('mod')?'Schreibe deine Abfrage für Aufgabe 3a auf.':(!filled('mod2')?'Schreibe deine Abfrage für Aufgabe 3b auf.':'');
-    case 't-a4': return !filled('make')?'Schreibe deine Abfrage für Aufgabe 4a auf.':(!filled('make2')?'Schreibe deine Abfrage für Aufgabe 4b auf.':'');
+    case 't-a4': return !filled('make')?'Schreibe deine Abfrage für Aufgabe 4a auf.':(!filled('make2')?'Schreibe deine Abfrage für Aufgabe 4b auf.':(!filled('make3')?'Schreibe deine Abfrage für Aufgabe 4c auf.':''));
     case 't-zus':{const m=Z.map((z,i)=>(!filled(z.k+'q')||!(S.v[z.k+'a']||'').trim())?'Ü'+(i+1):'').filter(Boolean);return m.length?'Notiere noch Abfrage und Antwort zu '+m.join(', ')+'.':'';}
     default: return '';
   }
@@ -492,7 +521,7 @@ function buildPrint(){
   CMP.forEach(c=>{h+=`<tr><td>${esc(c.q)}</td><td style="white-space:pre-wrap">${A('p'+c.k)}</td><td style="text-align:center">${mk(c.k)}</td><td style="white-space:pre-wrap">${A('w'+c.k)}</td></tr>`;});
   h+=`</table><h2>Aufgabe 2 – Investigate</h2>`;
   INV.forEach(x=>{h+=`<div class="q">${esc(x.t)}: <span class="mono">${esc(x.sql)}</span> – ${esc(x.q)}</div><div class="ans">${A(x.k)}</div>`;});
-  h+=`<h2>Aufgabe 3 – Modify</h2><div class="q">3a · kleiner als 160 cm</div><div class="ans mono">${A('mod')}</div><div class="q">3b · Nutzer aus Berlin</div><div class="ans mono">${A('mod2')}</div><h2>Aufgabe 4 – Make</h2><div class="q">4a · Fotos von Nutzer 30</div><div class="ans mono">${A('make')}</div><div class="q">4b · nicht aus Deutschland</div><div class="ans mono">${A('make2')}</div>`;
+  h+=`<h2>Aufgabe 3 – Modify</h2><div class="q">3a · kleiner als 160 cm</div><div class="ans mono">${A('mod')}</div><div class="q">3b · Nutzer aus Berlin</div><div class="ans mono">${A('mod2')}</div>${(S.v.mod3||'').trim()?`<div class="q">3c · Zusatz: vor dem 1.1.2006 geboren</div><div class="ans mono">${A('mod3')}</div>`:''}<h2>Aufgabe 4 – Make</h2><div class="q">4a · Nutzer per E-Mail</div><div class="ans mono">${A('make')}</div><div class="q">4b · nicht aus Deutschland</div><div class="ans mono">${A('make2')}</div><div class="q">4c · nicht aus Deutschland, nur fünf</div><div class="ans mono">${A('make3')}</div>`;
   const zDone=Z.filter(z=>['q','a'].some(s=>(S.v[z.k+s]||'').trim()));
   if(zDone.length){h+=`<h2>Übungen</h2><table><tr><th style="width:32%">Frage</th><th>Meine Abfrage</th><th style="width:28%">Meine Antwort</th></tr>`;
     Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td></tr>`;});h+='</table>';}
@@ -501,12 +530,12 @@ function buildPrint(){
     AUS.forEach((a,i)=>{if(!aDone.includes(a))return;const f=(S.aus[a.k]||[]).map(j=>FUN[j]).join(', ')||'–';h+=`<tr><td>A${i+1}: ${esc(a.t)}</td><td>${esc(f)}</td><td style="white-space:pre-wrap">${A(a.k+'b')}</td></tr>`;});h+='</table>';}
   h+=`<h2>Reflexion</h2><div class="ans">${A('refl')}</div>`;
   /* kleine Statistik */
-  const keys=['p','i1','i2','i3','mod','mod2','make','make2','z1','z2','z3','z4'];
+  const keys=['p','i1','i2','i3','mod','mod2','mod3','make','make2','make3','z1','z2','z3','z4'];
   let hTot=0,sTot=0,chg=0;
   const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
   const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
   h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
-  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>A3a</th><th>A3b</th><th>A4a</th><th>A4b</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
+  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>A3a</th><th>A3b</th><th>A3c</th><th>A4a</th><th>A4b</th><th>A4c</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
   <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
   $('#printView').innerHTML=h;
 }
