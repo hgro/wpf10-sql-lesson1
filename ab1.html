@@ -199,11 +199,10 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <section class="task" style="background:var(--m-t)">
   <div class="task-h"><span class="lt" style="background:var(--m)">M</span><h2>Aufgabe 3 – Verändern</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <ul style="margin:0;padding-left:22px">
-    <li>Verändere die Abfrage so, dass <b>Benutzername, echter Name und Geburtstag</b> aller Nutzer angezeigt werden.</li>
+    <li>Verändere jeweils die angegebene Abfrage. Die Aufgaben werden von a nach c etwas schwieriger.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
-  <div class="sqlrow nocopy"><div class="sql">SELECT * FROM users;</div></div>
-  <div class="sub" id="modBox"></div>
+  <div id="modBox" style="display:flex;flex-direction:column;gap:14px"></div>
 </section>
 
 </div>
@@ -212,12 +211,12 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <section class="task" style="background:var(--k-t)">
   <div class="task-h"><span class="lt" style="background:var(--k)">M</span><h2>Aufgabe 4 – Selbst schreiben</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <ul style="margin:0;padding-left:22px">
-    <li>Schreibe eine Abfrage für die Tabelle <span style="font-family:var(--mono)">photos</span>. Es sollen nur die <b>Beschreibungen</b> und das <b>Erstellungsdatum</b> angezeigt werden.</li>
+    <li>Schreibe jeweils eine eigene Abfrage. Die Aufgaben werden von a nach c etwas schwieriger.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
   <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt;;</div></div>
   <p class="note">Muster: Setze für &lt;Spalten&gt; und &lt;Tabelle&gt; die passenden Namen ein.</p>
-  <div class="sub" id="makeBox"></div>
+  <div id="makeBox" style="display:flex;flex-direction:column;gap:14px"></div>
 </section>
 
 </div>
@@ -288,14 +287,28 @@ const HELP={
   i2:{title:'I2',h:['Zähle die Spalten im Ergebnis.','Vergleiche mit der Tabelle users, die du aus dem Unterricht kennst.'],sol:'* steht für alle Spalten (Attribute) der Tabelle.'},
   i3:{title:'I3',h:['Lies die Fehlermeldung genau: Welches Wort wird genannt?','Vergleiche dieses Wort mit der Abfrage aus Aufgabe 1.'],sol:'Die Datenbank meldet einen Fehler: Die Spalte „usernam“ gibt es nicht. Spaltennamen müssen genau stimmen.'},
   i4:{title:'I4',h:['Wie viele Spalten hat das Ergebnis? Wie heißt die Spalte?','Stehen in dieser Spalte Städte oder Benutzernamen?'],sol:'Kein Fehler, aber nur eine Spalte: Sie heißt „city“, enthält aber die Benutzernamen. Ohne Komma wird „city“ als neuer Name für die Spalte username verstanden. Das Komma trennt die Spalten.'},
-  mod:{title:'Aufgabe 3',h:['Übernimm die oben dargestellte SELECT-Abfrage und ändere nur die Spalten nach SELECT.','Die Spalten heißen username, name und birthday. Trenne sie mit Kommas.'],sol:'SELECT username, name, birthday FROM users;'},
-  make:{title:'Aufgabe 4',h:['Für <Tabelle> setzt du den Namen der Tabelle ein, aus der die Daten kommen. Er steht in der Aufgabe.','Suche unter dem InstaHub-SQL-Eingabefeld die Tabelle photos. Welche Spalte enthält die Beschreibung, welche das Erstellungsdatum? Setze beide für <Spalten> ein und trenne sie mit einem Komma.'],sol:'SELECT description, created_at FROM photos;'}
+  mod:{title:'Aufgabe 3a',h:['Übernimm die angegebene SELECT-Abfrage und ändere nur die Spalten nach SELECT.','Die Spalten heißen username, name und birthday. Trenne sie mit Kommas.'],sol:'SELECT username, name, birthday FROM users;'},
+  mod2:{title:'Aufgabe 3b',h:['Zwei Änderungen: Eine Spalte wird ersetzt, und die Reihenfolge der Spalten ändert sich. Die Reihenfolge nach SELECT bestimmt die Reihenfolge im Ergebnis.','Die Körpergröße steht in der Spalte centimeters. Schreibe nach SELECT: name, centimeters, username.'],sol:'SELECT name, centimeters, username FROM users;'},
+  mod3:{title:'Aufgabe 3c',h:['Jetzt ändert sich auch die Tabelle: Die Kommentare stehen nicht in users. Schau unter dem InstaHub-SQL-Eingabefeld nach, welche Spalten die Tabelle comments hat.','Der Text eines Kommentars steht in der Spalte body, die ID des Fotos in photo_id. Ändere die Spalten nach SELECT und die Tabelle nach FROM.'],sol:'SELECT body, photo_id FROM comments;'},
+  make:{title:'Aufgabe 4a',h:['Für <Tabelle> setzt du den Namen der Tabelle ein, aus der die Daten kommen. Er steht in der Aufgabe.','Suche unter dem InstaHub-SQL-Eingabefeld die Tabelle photos. Welche Spalte enthält die Beschreibung, welche das Erstellungsdatum? Setze beide für <Spalten> ein und trenne sie mit einem Komma.'],sol:'SELECT description, created_at FROM photos;'},
+  make2:{title:'Aufgabe 4b',h:['Diesmal steht die Tabelle nicht in der Aufgabe. Überlege: In welcher Tabelle stehen Angaben über die Nutzer?','Die Angaben stehen in der Tabelle users. Der echte Name steht in der Spalte name, die Körpergröße in centimeters.'],sol:'SELECT name, centimeters FROM users;'},
+  make3:{title:'Aufgabe 4c',h:['Suche unter dem InstaHub-SQL-Eingabefeld eine Tabelle, in der die Likes gespeichert sind. Welche Spalten verraten, wer was mag?','Die Tabelle heißt likes. Die Spalte user_id gibt an, welcher Nutzer das Like vergeben hat, photo_id, welches Foto geliked wurde. Im Ergebnis stehen Zahlen (IDs), keine Namen.'],sol:'SELECT user_id, photo_id FROM likes;'}
 };
 const INV=[
   {k:'i1',t:'I1 · Tausche die Spalten',sql:'SELECT city, username FROM users;',q:'Was ändert sich – was nicht?'},
   {k:'i2',t:'I2 · Der Stern',sql:'SELECT * FROM users;',q:'Was bedeutet * ?'},
   {k:'i3',t:'I3 · Ein Tippfehler',sql:'SELECT usernam, city FROM users;',q:'Was sagt die Fehlermeldung?'},
   {k:'i4',t:'I4 · Ohne Komma',sql:'SELECT username city FROM users;',q:'Wozu braucht man das Komma?'}
+];
+const MODS=[
+  {k:'mod',t:'3a · Andere Spalten',base:'SELECT * FROM users;',q:'Verändere die Abfrage so, dass <b>Benutzername, echter Name und Geburtstag</b> aller Nutzer angezeigt werden.'},
+  {k:'mod2',t:'3b · Ersetzen und umstellen',base:'SELECT username, name, birthday FROM users;',q:'Verändere die Abfrage so, dass statt des Geburtstags die <b>Körpergröße</b> angezeigt wird. Der <b>Benutzername</b> soll in der <b>letzten Spalte</b> stehen.'},
+  {k:'mod3',t:'3c · Eine andere Tabelle',base:'SELECT username, bio FROM users;',q:'Verändere die Abfrage so, dass für alle <b>Kommentare</b> der <b>Text des Kommentars</b> und die <b>ID des Fotos</b> angezeigt werden, zu dem er gehört.'}
+];
+const MAKES=[
+  {k:'make',t:'4a · Fotos',q:'Schreibe eine Abfrage für die Tabelle <span style="font-family:var(--mono)">photos</span>. Es sollen nur die <b>Beschreibungen</b> und das <b>Erstellungsdatum</b> angezeigt werden.'},
+  {k:'make2',t:'4b · Ohne Tabellenname',q:'Zeige für alle Nutzer den <b>echten Namen</b> und die <b>Körpergröße</b> an. Welche Tabelle du brauchst, musst du selbst herausfinden.'},
+  {k:'make3',t:'4c · Wer mag was?',q:'InstaHub speichert, welcher Nutzer welches Foto mit „Gefällt mir“ markiert hat. Schreibe eine Abfrage, die für alle <b>Likes</b> anzeigt, <b>welcher Nutzer</b> das Like vergeben hat und <b>welches Foto</b> geliked wurde.'}
 ];
 const CMP=[{k:'3',q:'Aus welcher Tabelle?'},{k:'1',q:'Welche Spalten?'},{k:'2',q:'Wie viele Zeilen?'}];
 const Z=[
@@ -328,11 +341,14 @@ $('#invList').innerHTML=INV.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3>
 <div><label for="${x.k}">${esc(x.q)}</label><textarea id="${x.k}" data-k="${x.k}" placeholder="Meine Beobachtung …"></textarea></div>
 <div class="helps" data-help="${x.k}"></div></div>`).join('');
 
-$('#modBox').innerHTML=`<div><label for="mod">Meine Abfrage</label><textarea class="code" id="mod" data-k="mod" placeholder="SELECT …"></textarea></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="mod">Meine Abfrage kopieren</button></div>
-<div class="helps" data-help="mod"></div>`;
-$('#makeBox').innerHTML=`<div><label for="make">Meine Abfrage</label><textarea class="code" id="make" data-k="make" placeholder="SELECT …"></textarea></div>
-<div class="helps" data-help="make"></div>`;
+$('#modBox').innerHTML=MODS.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3><p style="margin:0">${x.q}</p>
+<div class="sqlrow nocopy"><div class="sql">${esc(x.base)}</div></div>
+<div><label for="${x.k}">Meine Abfrage</label><textarea class="code" id="${x.k}" data-k="${x.k}" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="${x.k}">Meine Abfrage kopieren</button></div>
+<div class="helps" data-help="${x.k}"></div></div>`).join('');
+$('#makeBox').innerHTML=MAKES.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3><p style="margin:0">${x.q}</p>
+<div><label for="${x.k}">Meine Abfrage</label><textarea class="code" id="${x.k}" data-k="${x.k}" placeholder="SELECT …"></textarea></div>
+<div class="helps" data-help="${x.k}"></div></div>`).join('');
 
 $('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}</h3><p>${esc(z.t)}</p>
 <label class="note" for="${z.k}q" style="font-weight:600;color:var(--ink)">Meine Abfrage</label>
@@ -359,7 +375,7 @@ function renderHelps(box){
   H.h.forEach((t,i)=>{btns+=`<button data-hk="${k}" data-lv="${i+1}" ${i>lvl?'disabled':''}>${i<lvl?'✓ ':''}Hilfe ${i+1}</button>`;});
   if(H.sol)btns+=`<button data-sk="${k}" ${lvl<H.h.length&&!S.sol[k]?'disabled title="Erst nach Hilfe 2"':''}>${S.sol[k]?'✓ ':''}Lösung</button>`;
   H.h.forEach((t,i)=>{boxes+=`<div class="helpbox ${i<lvl?'show':''}"><b>Hilfe ${i+1}</b>${esc(t)}</div>`;});
-  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='make'||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
+  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${/^(mod|make)\d?$/.test(k)||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
   box.className='';
   box.innerHTML=`<div class="helps">${btns}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:${(lvl||S.sol[k])?'10px':'0'}">${boxes}</div>`;
 }
@@ -450,8 +466,8 @@ function missingOf(id){
     case 't-a1': if(!S.pLocked)return 'Gib zuerst deine Vorhersage ab (Aufgabe 1a).';
       if(!['1','2','3'].every(k=>S.mark[k]))return 'Markiere in Aufgabe 1b alle drei Zeilen mit ✓ oder ✗.';return '';
     case 't-a2':{const m=INV.filter(x=>!filled(x.k)).map(x=>x.k.toUpperCase());return m.length?'Notiere noch deine Beobachtung zu '+m.join(', ')+'.':'';}
-    case 't-a3': return filled('mod')?'':'Schreibe deine Abfrage für Aufgabe 3 auf.';
-    case 't-a4': return filled('make')?'':'Schreibe deine Abfrage für Aufgabe 4 auf.';
+    case 't-a3':{const m=MODS.filter(x=>!filled(x.k)).map(x=>x.t.split(' ')[0]);return m.length?'Schreibe noch deine Abfrage zu '+m.join(', ')+' auf.':'';}
+    case 't-a4':{const m=MAKES.filter(x=>!filled(x.k)).map(x=>x.t.split(' ')[0]);return m.length?'Schreibe noch deine Abfrage zu '+m.join(', ')+' auf.':'';}
     case 't-zus':{const m=Z.map((z,i)=>(!filled(z.k+'q')||!(S.v[z.k+'a']||'').trim())?'Ü'+(i+1):'').filter(Boolean);return m.length?'Notiere noch Abfrage und Antwort zu '+m.join(', ')+'.':'';}
     default: return '';
   }
@@ -501,7 +517,8 @@ function buildPrint(){
   CMP.forEach(c=>{h+=`<tr><td>${esc(c.q)}</td><td style="white-space:pre-wrap">${A('p'+c.k)}</td><td style="text-align:center">${mk(c.k)}</td><td style="white-space:pre-wrap">${A('w'+c.k)}</td></tr>`;});
   h+=`</table><h2>Aufgabe 2 – Investigate</h2>`;
   INV.forEach(x=>{h+=`<div class="q">${esc(x.t)}: <span class="mono">${esc(x.sql)}</span> – ${esc(x.q)}</div><div class="ans">${A(x.k)}</div>`;});
-  h+=`<h2>Aufgabe 3 – Modify</h2><div class="ans mono">${A('mod')}</div><h2>Aufgabe 4 – Make</h2><div class="ans mono">${A('make')}</div>`;
+  h+=`<h2>Aufgabe 3 – Modify</h2>`;MODS.forEach(x=>{h+=`<div class="q">${esc(x.t)}</div><div class="ans mono">${A(x.k)}</div>`;});
+  h+=`<h2>Aufgabe 4 – Make</h2>`;MAKES.forEach(x=>{h+=`<div class="q">${esc(x.t)}</div><div class="ans mono">${A(x.k)}</div>`;});
   const zDone=Z.filter(z=>['q','a','m'].some(s=>(S.v[z.k+s]||'').trim()));
   if(zDone.length){h+=`<h2>Übungen</h2><table><tr><th style="width:27%">Frage</th><th>Meine Abfrage</th><th style="width:20%">Meine Antwort</th><th style="width:22%">Was war mühsam?</th></tr>`;
     Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td><td style="white-space:pre-wrap">${z.m?A(z.k+'m'):'–'}</td></tr>`;});h+='</table>';}
@@ -510,12 +527,12 @@ function buildPrint(){
     AUS.forEach((a,i)=>{if(!aDone.includes(a))return;const f=(S.aus[a.k]||[]).map(j=>FUN[j]).join(', ')||'–';h+=`<tr><td>A${i+1}: ${esc(a.t)}</td><td>${esc(f)}</td><td style="white-space:pre-wrap">${A(a.k+'b')}</td></tr>`;});h+='</table>';}
   h+=`<h2>Reflexion</h2><div class="ans">${A('refl')}</div>`;
   /* kleine Statistik */
-  const keys=['p','i1','i2','i3','i4','mod','make','z1','z2','z3','z4'];
+  const keys=['p','i1','i2','i3','i4','mod','mod2','mod3','make','make2','make3','z1','z2','z3','z4'];
   let hTot=0,sTot=0,chg=0;
   const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
   const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
   h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
-  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>A3</th><th>A4</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
+  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>3a</th><th>3b</th><th>3c</th><th>4a</th><th>4b</th><th>4c</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
   <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
   $('#printView').innerHTML=h;
 }
