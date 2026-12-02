@@ -139,6 +139,27 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <nav class="tabs" role="tablist" aria-label="Aufgaben" id="tabs"></nav>
 </header>
 <main>
+<div class="panel" id="t-ein" data-label="Einstieg">
+<!-- Einstieg -->
+<section class="task" style="background:var(--panel)">
+  <div class="task-h"><h2>Einstieg – Zwei Fragen vom letzten Mal</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div style="display:flex;flex-direction:column;gap:8px;background:var(--r-t);border:1.5px solid var(--r);border-radius:12px;padding:14px 16px">
+    <p style="margin:0">Diese beiden Fragen können wir mit dem beantworten, was wir schon kennen. <b>Kopiere die Abfrage, führe sie in InstaHub-SQL aus und finde die Antwort.</b></p>
+    <p style="margin:0"><b>Zeit:</b> 2 Minuten</p>
+  </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--p)">1</span>Welcher Benutzername steht alphabetisch an erster Stelle?</h3>
+      <div class="sqlrow"><div class="sql">SELECT username FROM users;</div><button class="copy" data-sql="SELECT username FROM users;">Kopieren</button></div>
+    </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--i)">2</span>Wie heißt der größte Nutzer und wie groß ist er?</h3>
+      <div class="sqlrow"><div class="sql">SELECT name, centimeters FROM users;</div><button class="copy" data-sql="SELECT name, centimeters FROM users;">Kopieren</button></div>
+    </div>
+  <div style="background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:12px 16px">
+    <p style="margin:0"><b>Überlege:</b> Was läuft dabei noch nicht gut?</p>
+  </div>
+</section>
+</div>
 <div class="panel" id="t-a1" data-label="Aufgabe 1" data-dot="P,R" data-col="--p,--r">
 <!-- Aufgabe 1 -->
 <p class="note">Heute arbeitest du alle Aufgaben allein durch – auch Aufgabe 1. Dein Stand wird automatisch in diesem Browser gespeichert.</p>
@@ -201,11 +222,10 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <section class="task" style="background:var(--m-t)">
   <div class="task-h"><span class="lt" style="background:var(--m)">M</span><h2>Aufgabe 3 – Verändern</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <ul style="margin:0;padding-left:22px">
-    <li>Verändere die Abfrage so, dass die Nutzer nach dem <b>Benutzernamen</b> sortiert werden – <b>von Z nach A</b>.</li>
+    <li>Verändere jeweils die angegebene Abfrage. Die Aufgaben werden von a nach c etwas schwieriger.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
-  <div class="sqlrow nocopy"><div class="sql">SELECT username, centimeters FROM users ORDER BY centimeters DESC;</div></div>
-  <div class="sub" id="modBox"></div>
+  <div id="modBox" style="display:flex;flex-direction:column;gap:14px"></div>
 </section>
 
 </div>
@@ -214,12 +234,12 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <section class="task" style="background:var(--k-t)">
   <div class="task-h"><span class="lt" style="background:var(--k)">M</span><h2>Aufgabe 4 – Selbst schreiben</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <ul style="margin:0;padding-left:22px">
-    <li>Schreibe eine Abfrage, die die <b>Beschreibung</b> und das <b>Erstellungsdatum</b> der <b>3 neuesten Fotos</b> anzeigt – das neueste zuerst.</li>
+    <li>Schreibe jeweils eine eigene Abfrage. Die Aufgaben werden von a nach c etwas schwieriger.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
   <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; ORDER BY &lt;Spalte&gt; DESC LIMIT &lt;Anzahl&gt;;</div></div>
   <p class="note">Muster: Setze für die Platzhalter die passenden Namen und Werte ein. DESC brauchst du nur, wenn absteigend sortiert werden soll.</p>
-  <div class="sub" id="makeBox"></div>
+  <div id="makeBox" style="display:flex;flex-direction:column;gap:14px"></div>
 </section>
 
 </div>
@@ -229,7 +249,7 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <div class="task-h"><h2>Übungen – Antworten aus der Datenbank</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <ul style="margin:0;padding-left:22px">
     <li>Beantworte die Fragen mit einer Abfrage mit <span style="font-family:var(--mono)">ORDER BY</span> und – wo es passt – <span style="font-family:var(--mono)">LIMIT</span>. Notiere jeweils deine Abfrage und deine Antwort.</li>
-    <li>Bearbeite alle vier Übungen.</li>
+    <li>Bearbeite die Übungen 1 bis 4. Die Übungen mit <b>*</b> und <b>**</b> sind für Profis.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
   <div class="zgrid" id="zList"></div>
@@ -290,8 +310,14 @@ const HELP={
   i3:{title:'I3',h:['Welches Geburtsdatum steht in der ersten Zeile – ein frühes oder ein spätes?','Wer früher geboren ist, ist älter.'],sol:'Datumswerte werden vom frühesten zum spätesten sortiert. Oben steht also der älteste Nutzer.'},
   i4:{title:'I4',h:['Zähle die Zeilen im Ergebnis.','Vergleiche die 5 Nutzer mit den ersten Zeilen von SELECT username, centimeters FROM users; – sind sie nach Größe geordnet?'],sol:'LIMIT 5 zeigt nur die ersten 5 Zeilen des Ergebnisses. Ohne ORDER BY sind das einfach die ersten 5 Datensätze, so wie sie in der Tabelle gespeichert sind – nicht die größten oder kleinsten.'},
   i5:{title:'I5',h:['Schau dir die Werte in der Spalte centimeters an.','Erst wird sortiert, dann werden die ersten 5 Zeilen genommen.'],sol:'Mit ORDER BY centimeters DESC wird zuerst absteigend sortiert, dann schneidet LIMIT 5 nach fünf Zeilen ab: Es erscheinen die 5 größten Nutzer. LIMIT steht immer am Ende der Abfrage.'},
-  mod:{title:'Aufgabe 3',h:['Übernimm die oben dargestellte Abfrage und ändere nur den Teil nach ORDER BY.','Sortiere nach der Spalte username. „Von Z nach A“ heißt absteigend: DESC.'],sol:'SELECT username, centimeters FROM users ORDER BY username DESC;'},
-  make:{title:'Aufgabe 4',h:['Die Fotos stehen in der Tabelle photos. Die Spalten für Beschreibung und Erstellungsdatum kennst du aus AB 1.','Sortiere nach dem Erstellungsdatum absteigend (DESC), damit das neueste oben steht. Mit LIMIT 3 bleiben nur die ersten drei Zeilen.'],sol:'SELECT description, created_at FROM photos ORDER BY created_at DESC LIMIT 3;'}
+  z5:{title:'Übung 5 *',h:['Hinter ORDER BY dürfen mehrere Spalten stehen, getrennt durch ein Komma. Zuerst wird nach der ersten Spalte sortiert. Nur wenn dort gleiche Werte stehen, entscheidet die zweite Spalte.','Schreibe ORDER BY city, name. Die Antwort steht in der ersten Zeile des Ergebnisses.'],sol:'SELECT city, name FROM users ORDER BY city, name;'},
+  z6:{title:'Übung 6 **',h:['Zerlege die Frage: 1. nach Land von Z nach A sortieren, 2. innerhalb eines Landes vom jüngsten zum ältesten, 3. nur so viele Zeilen zeigen, wie du brauchst. DESC gilt immer nur für die Spalte direkt davor.','ORDER BY country DESC, birthday DESC LIMIT 2 – der zweitjüngste Nutzer steht dann in Zeile 2. Prüfe, ob beide Zeilen aus demselben Land kommen.'],sol:'SELECT username, country, birthday FROM users ORDER BY country DESC, birthday DESC LIMIT 2;'},
+  mod:{title:'Aufgabe 3a',h:['Übernimm die oben dargestellte Abfrage und ändere nur den Teil nach ORDER BY.','Sortiere nach der Spalte username. „Von Z nach A“ heißt absteigend: DESC.'],sol:'SELECT username, centimeters FROM users ORDER BY username DESC;'},
+  mod2:{title:'Aufgabe 3b',h:['Die Sortierung stimmt schon. Es fehlt nur noch etwas am Ende der Abfrage.','Die ältesten Nutzer stehen oben, weil aufsteigend nach birthday sortiert wird. Ergänze LIMIT 5 vor dem Semikolon.'],sol:'SELECT name, birthday FROM users ORDER BY birthday LIMIT 5;'},
+  mod3:{title:'Aufgabe 3c',h:['Hier ändert sich fast alles: Tabelle, Spalte, Sortierrichtung und Anzahl. Gehe die Abfrage Teil für Teil durch: SELECT, FROM, ORDER BY, LIMIT.','Tabelle photos, Spalte description. „Von Z nach A“ heißt DESC. Nur die ersten vier: LIMIT 4.'],sol:'SELECT description FROM photos ORDER BY description DESC LIMIT 4;'},
+  make:{title:'Aufgabe 4a',h:['Die Fotos stehen in der Tabelle photos. Die Spalten für Beschreibung und Erstellungsdatum kennst du aus AB 1.','Sortiere nach dem Erstellungsdatum absteigend (DESC), damit das neueste oben steht. Mit LIMIT 3 bleiben nur die ersten drei Zeilen.'],sol:'SELECT description, created_at FROM photos ORDER BY created_at DESC LIMIT 3;'},
+  make2:{title:'Aufgabe 4b',h:['Die Kommentare stehen in der Tabelle comments. Der Text steht in der Spalte body, der Zeitpunkt in created_at.','Wie in 4a: absteigend nach created_at sortieren, damit der neueste oben steht, und mit LIMIT 5 begrenzen.'],sol:'SELECT body, created_at FROM comments ORDER BY created_at DESC LIMIT 5;'},
+  make3:{title:'Aufgabe 4c',h:['Die Likes stehen in der Tabelle likes. Du sollst nur photo_id und user_id anzeigen – sortieren kannst du trotzdem nach einer anderen Spalte.','Sortiere nach created_at absteigend. Die Spalte muss dafür nicht hinter SELECT stehen.'],sol:'SELECT photo_id, user_id FROM likes ORDER BY created_at DESC LIMIT 5;'}
 };
 const INV=[
   {k:'i1',t:'I1 · Reihenfolge festlegen',sql:'SELECT username, centimeters FROM users ORDER BY centimeters DESC;',q:'Was bewirkt DESC? Vergleiche mit dem Ergebnis aus Aufgabe 1.'},
@@ -305,7 +331,19 @@ const Z=[
   {k:'z1',t:'Welcher Benutzername steht alphabetisch an erster Stelle?'},
   {k:'z2',t:'Wie heißt der größte Nutzer (Benutzername) und wie groß ist er?'},
   {k:'z3',t:'Welcher Nutzer ist der jüngste? Nenne seinen Benutzernamen.'},
-  {k:'z4',t:'Nenne die drei kleinsten Nutzer (Benutzernamen). Verwende LIMIT.'}
+  {k:'z4',t:'Nenne die drei kleinsten Nutzer (Benutzernamen). Verwende LIMIT.'},
+  {k:'z5',s:' *',opt:true,t:'Sortiere alle Nutzer zuerst nach der Stadt und – wenn die Stadt gleich ist – nach dem echten Namen. Wer steht ganz oben?'},
+  {k:'z6',s:' **',opt:true,t:'Nimm das Land, das von Z nach A sortiert ganz oben steht. Wer ist in diesem Land der zweitjüngste Nutzer? Nenne Benutzernamen, Land und Geburtstag.'}
+];
+const MODS=[
+  {k:'mod',t:'3a · Anders sortieren',base:'SELECT username, centimeters FROM users ORDER BY centimeters DESC;',q:'Verändere die Abfrage so, dass die Nutzer nach dem <b>Benutzernamen</b> sortiert werden – <b>von Z nach A</b>.'},
+  {k:'mod2',t:'3b · Begrenzen',base:'SELECT name, birthday FROM users ORDER BY birthday;',q:'Verändere die Abfrage so, dass nur die <b>5 ältesten</b> Nutzer angezeigt werden.'},
+  {k:'mod3',t:'3c · Fast alles ändern',base:'SELECT username, city FROM users ORDER BY city LIMIT 10;',q:'Verändere die Abfrage so, dass die <b>Beschreibungen der Fotos</b> angezeigt werden – sortiert <b>von Z nach A</b> und nur die <b>ersten 4</b>.'}
+];
+const MAKES=[
+  {k:'make',t:'4a · Die neuesten Fotos',q:'Schreibe eine Abfrage, die die <b>Beschreibung</b> und das <b>Erstellungsdatum</b> der <b>3 neuesten Fotos</b> anzeigt – das neueste zuerst.'},
+  {k:'make2',t:'4b · Die neuesten Kommentare',q:'Schreibe eine Abfrage, die den <b>Text</b> und den <b>Zeitpunkt</b> der <b>5 neuesten Kommentare</b> anzeigt – den neuesten zuerst.'},
+  {k:'make3',t:'4c · Die letzten Likes',q:'Schreibe eine Abfrage, die für die <b>5 zuletzt vergebenen Likes</b> nur die <b>ID des Fotos</b> und die <b>ID des Nutzers</b> anzeigt – das neueste Like zuerst.'}
 ];
 const AUS=[
   {k:'a1',t:'Zeige nur das Profil des Nutzers literaturkorb.'},
@@ -332,13 +370,16 @@ $('#invList').innerHTML=INV.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3>
 <div><label for="${x.k}">${esc(x.q)}</label><textarea id="${x.k}" data-k="${x.k}" placeholder="Meine Beobachtung …"></textarea></div>
 <div class="helps" data-help="${x.k}"></div></div>`).join('');
 
-$('#modBox').innerHTML=`<div><label for="mod">Meine Abfrage</label><textarea class="code" id="mod" data-k="mod" placeholder="SELECT …"></textarea></div>
-<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="mod">Meine Abfrage kopieren</button></div>
-<div class="helps" data-help="mod"></div>`;
-$('#makeBox').innerHTML=`<div><label for="make">Meine Abfrage</label><textarea class="code" id="make" data-k="make" placeholder="SELECT …"></textarea></div>
-<div class="helps" data-help="make"></div>`;
+$('#modBox').innerHTML=MODS.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3><p style="margin:0">${x.q}</p>
+<div class="sqlrow nocopy"><div class="sql">${esc(x.base)}</div></div>
+<div><label for="${x.k}">Meine Abfrage</label><textarea class="code" id="${x.k}" data-k="${x.k}" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="${x.k}">Meine Abfrage kopieren</button></div>
+<div class="helps" data-help="${x.k}"></div></div>`).join('');
+$('#makeBox').innerHTML=MAKES.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3><p style="margin:0">${x.q}</p>
+<div><label for="${x.k}">Meine Abfrage</label><textarea class="code" id="${x.k}" data-k="${x.k}" placeholder="SELECT …"></textarea></div>
+<div class="helps" data-help="${x.k}"></div></div>`).join('');
 
-$('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}</h3><p>${esc(z.t)}</p>
+$('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}${z.s||''}</h3><p>${esc(z.t)}</p>
 <label class="note" for="${z.k}q" style="font-weight:600;color:var(--ink)">Meine Abfrage</label>
 <textarea class="code" id="${z.k}q" data-k="${z.k}q" placeholder="SELECT …" style="min-height:52px"></textarea>
 <label class="note" for="${z.k}a" style="font-weight:600;color:var(--ink)">Meine Antwort</label>
@@ -361,7 +402,7 @@ function renderHelps(box){
   H.h.forEach((t,i)=>{btns+=`<button data-hk="${k}" data-lv="${i+1}" ${i>lvl?'disabled':''}>${i<lvl?'✓ ':''}Hilfe ${i+1}</button>`;});
   if(H.sol)btns+=`<button data-sk="${k}" ${lvl<H.h.length&&!S.sol[k]?'disabled title="Erst nach Hilfe 2"':''}>${S.sol[k]?'✓ ':''}Lösung</button>`;
   H.h.forEach((t,i)=>{boxes+=`<div class="helpbox ${i<lvl?'show':''}"><b>Hilfe ${i+1}</b>${esc(t)}</div>`;});
-  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${k==='mod'||k==='make'||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
+  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${/^(mod|make)\d?$/.test(k)||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
   box.className='';
   box.innerHTML=`<div class="helps">${btns}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:${(lvl||S.sol[k])?'10px':'0'}">${boxes}</div>`;
 }
@@ -438,7 +479,7 @@ applyLock();
 /* Aufgabe 4: selbst tippen – Einfügen gesperrt; die eigene Abfrage darf kopiert werden */
 {const a4=$('#t-a4');const no=e=>{e.preventDefault();toast('In Aufgabe 4 bitte selbst tippen – Einfügen ist hier gesperrt.');};
  ['paste','drop'].forEach(ev=>a4.addEventListener(ev,no));
- ['copy','cut','dragstart'].forEach(ev=>a4.addEventListener(ev,e=>{if(e.target&&e.target.id==='make')return;no(e);}));
+ ['copy','cut','dragstart'].forEach(ev=>a4.addEventListener(ev,e=>{if(e.target&&/^make\d?$/.test(e.target.id))return;no(e);}));
  a4.addEventListener('beforeinput',e=>{if(/insertFromPaste|insertFromDrop|insertReplacementText/.test(e.inputType))no(e);});}
 
 /* Aufgabe 3: vorgegebene Abfrage, Hilfen und Lösung nicht kopierbar */
@@ -454,13 +495,13 @@ function missingOf(id){
     case 't-a1': if(!S.pLocked)return 'Gib zuerst deine Vorhersage ab (Aufgabe 1a).';
       if(!['1','2','3','4'].every(k=>S.mark[k]))return 'Markiere in Aufgabe 1b alle vier Zeilen mit ✓ oder ✗.';return '';
     case 't-a2':{const m=INV.filter(x=>!filled(x.k)).map(x=>x.k.toUpperCase());return m.length?'Notiere noch deine Beobachtung zu '+m.join(', ')+'.':'';}
-    case 't-a3': return filled('mod')?'':'Schreibe deine Abfrage für Aufgabe 3 auf.';
-    case 't-a4': return filled('make')?'':'Schreibe deine Abfrage für Aufgabe 4 auf.';
-    case 't-zus':{const m=Z.map((z,i)=>(!filled(z.k+'q')||!(S.v[z.k+'a']||'').trim())?'Ü'+(i+1):'').filter(Boolean);return m.length?'Notiere noch Abfrage und Antwort zu '+m.join(', ')+'.':'';}
+    case 't-a3':{const m=MODS.filter(x=>!filled(x.k)).map(x=>x.t.split(' ')[0]);return m.length?'Schreibe noch deine Abfrage zu '+m.join(', ')+' auf.':'';}
+    case 't-a4':{const m=MAKES.filter(x=>!filled(x.k)).map(x=>x.t.split(' ')[0]);return m.length?'Schreibe noch deine Abfrage zu '+m.join(', ')+' auf.':'';}
+    case 't-zus':{const m=Z.filter(z=>!z.opt).map((z,i)=>(!filled(z.k+'q')||!(S.v[z.k+'a']||'').trim())?'Ü'+(i+1):'').filter(Boolean);return m.length?'Notiere noch Abfrage und Antwort zu '+m.join(', ')+'.':'';}
     default: return '';
   }
 }
-function doneOf(id){if(id==='t-aus')return AUS.some(a=>(S.aus[a.k]||[]).length);if(id==='t-abg')return false;return !missingOf(id);}
+function doneOf(id){if(id==='t-ein')return false;if(id==='t-aus')return AUS.some(a=>(S.aus[a.k]||[]).length);if(id==='t-abg')return false;return !missingOf(id);}
 function curIdx(){return Math.max(0,panels.findIndex(p=>p.classList.contains('on')));}
 function blockerBefore(i){for(let j=0;j<i;j++){if(panels[j].id==='t-aus')continue;const m=missingOf(panels[j].id);if(m)return {j,m};}return null;}
 const TEACH=(()=>{try{return new URLSearchParams(location.search).has('lehrer');}catch(e){return false;}})();
@@ -505,21 +546,22 @@ function buildPrint(){
   CMP.forEach(c=>{h+=`<tr><td>${esc(c.q)}</td><td style="white-space:pre-wrap">${A('p'+c.k)}</td><td style="text-align:center">${mk(c.k)}</td><td style="white-space:pre-wrap">${A('w'+c.k)}</td></tr>`;});
   h+=`</table><h2>Aufgabe 2 – Investigate</h2>`;
   INV.forEach(x=>{h+=`<div class="q">${esc(x.t)}: <span class="mono">${esc(x.sql)}</span> – ${esc(x.q)}</div><div class="ans">${A(x.k)}</div>`;});
-  h+=`<h2>Aufgabe 3 – Modify</h2><div class="ans mono">${A('mod')}</div><h2>Aufgabe 4 – Make</h2><div class="ans mono">${A('make')}</div>`;
+  h+=`<h2>Aufgabe 3 – Modify</h2>`;MODS.forEach(x=>{h+=`<div class="q">${esc(x.t)}</div><div class="ans mono">${A(x.k)}</div>`;});
+  h+=`<h2>Aufgabe 4 – Make</h2>`;MAKES.forEach(x=>{h+=`<div class="q">${esc(x.t)}</div><div class="ans mono">${A(x.k)}</div>`;});
   const zDone=Z.filter(z=>['q','a'].some(s=>(S.v[z.k+s]||'').trim()));
   if(zDone.length){h+=`<h2>Übungen</h2><table><tr><th style="width:32%">Frage</th><th>Meine Abfrage</th><th style="width:28%">Meine Antwort</th></tr>`;
-    Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td></tr>`;});h+='</table>';}
+    Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}${z.s||''}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td></tr>`;});h+='</table>';}
   const aDone=AUS.filter(a=>(S.aus[a.k]||[]).length||(S.v[a.k+'b']||'').trim());
   if(aDone.length){h+=`<h2>Ausblick</h2><table><tr><th style="width:34%">Frage</th><th style="width:28%">Hilfreiche Funktion</th><th>Was soll die Datenbank tun?</th></tr>`;
     AUS.forEach((a,i)=>{if(!aDone.includes(a))return;const f=(S.aus[a.k]||[]).map(j=>FUN[j]).join(', ')||'–';h+=`<tr><td>A${i+1}: ${esc(a.t)}</td><td>${esc(f)}</td><td style="white-space:pre-wrap">${A(a.k+'b')}</td></tr>`;});h+='</table>';}
   h+=`<h2>Reflexion</h2><div class="ans">${A('refl')}</div>`;
   /* kleine Statistik */
-  const keys=['p','i1','i2','i3','i4','i5','mod','make','z1','z2','z3','z4'];
+  const keys=['p','i1','i2','i3','i4','i5','mod','mod2','mod3','make','make2','make3','z1','z2','z3','z4','z5','z6'];
   let hTot=0,sTot=0,chg=0;
   const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
   const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
   h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
-  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>I5</th><th>A3</th><th>A4</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
+  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>I5</th><th>3a</th><th>3b</th><th>3c</th><th>4a</th><th>4b</th><th>4c</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th><th>Ü5*</th><th>Ü6**</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
   <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
   $('#printView').innerHTML=h;
 }
