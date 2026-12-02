@@ -89,7 +89,7 @@ button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
 <section class="slide" data-phase="">
   <div class="top">
     <div><p class="kicker">Einstieg · Rückblick auf den Ausblick</p><h1>Zwei Fragen vom letzten Mal</h1></div>
-    <a class="ih" href="https://lily2627.instahub.org/sql" target="_blank" rel="noopener" style="font-size:22px;flex:none;margin-top:8px">InstaHub-SQL öffnen ↗</a>
+    <div style="display:flex;gap:18px;align-items:center;flex:none"><a class="ih" href="https://lily2627.instahub.org/sql" target="_blank" rel="noopener" style="font-size:22px;flex:none">InstaHub-SQL öffnen ↗</a><div class="timer" data-min="2" style="border:3px solid var(--ink)"></div></div>
   </div>
   <p>Diese Fragen können wir mit dem, was wir schon kennen, beantworten. Wir probieren es gemeinsam aus.</p>
   <div style="display:flex;flex-direction:column;gap:16px">
@@ -159,9 +159,9 @@ button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
   <div class="phases">
     <div class="card" style="background:var(--p-t)"><span class="badge" style="background:var(--p)">P</span><h2>Predict</h2><p>Aufgabe 1a: Vorhersage aufschreiben und abgeben</p></div>
     <div class="card" style="background:var(--r-t)"><span class="badge" style="background:var(--r)">R</span><h2>Run</h2><p>Aufgabe 1b: ausführen und vergleichen</p></div>
-    <div class="card" style="background:var(--i-t)"><span class="badge" style="background:var(--i)">I</span><h2>Investigate</h2><p>Aufgabe 2: fünf Abfragen untersuchen</p></div>
-    <div class="card" style="background:var(--m-t)"><span class="badge" style="background:var(--m)">M</span><h2>Modify</h2><p>Aufgabe 3: eine Abfrage verändern</p></div>
-    <div class="card" style="background:var(--k-t)"><span class="badge" style="background:var(--k)">M</span><h2>Make</h2><p>Aufgabe 4: eine Abfrage selbst schreiben</p></div>
+    <div class="card" style="background:var(--i-t)"><span class="badge" style="background:var(--i)">I</span><h2>Investigate</h2><p>Aufgabe 2: Abfragen untersuchen</p></div>
+    <div class="card" style="background:var(--m-t)"><span class="badge" style="background:var(--m)">M</span><h2>Modify</h2><p>Aufgabe 3: Abfragen verändern</p></div>
+    <div class="card" style="background:var(--k-t)"><span class="badge" style="background:var(--k)">M</span><h2>Make</h2><p>Aufgabe 4: Abfragen selbst schreiben</p></div>
   </div>
   <div class="grid2">
     <div class="box" style="background:var(--panel);border-width:0">
@@ -177,52 +177,42 @@ button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
 <div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 2</span><span>4</span></div>
 </section>
 
-<!-- 5 Sicherung -->
+<!-- 5 Arbeitsblatt -->
 <section class="slide" data-phase="">
   <div class="top">
-    <div><p class="kicker">Sicherung · Einzelarbeit und Hausaufgabe</p><h1>Ergebnisse sortieren und begrenzen – Sicherungsblatt</h1></div>
-    <div class="timer" data-min="5" style="border:3px solid var(--ink)"></div>
+    <div><p class="kicker">Sicherung · Einzelarbeit</p><h1>Ergebnisse sortieren und begrenzen – Arbeitsblatt</h1></div>
+    <div class="timer" data-min="8" style="border:3px solid var(--ink)"></div>
   </div>
   <div class="card" style="background:var(--panel);flex:1;justify-content:center;padding:32px 44px">
     <ul class="tasks" style="font-size:30px;gap:18px">
-      <li>Beginnt mit dem Arbeitsblatt <strong>„Ergebnisse sortieren und begrenzen“</strong> – zuerst die Vorderseite.</li>
+      <li>Bearbeitet das Arbeitsblatt <strong>„Ergebnisse sortieren und begrenzen“</strong> – zuerst die Vorderseite.</li>
       <li>Arbeitet <strong>ohne InstaHub</strong> und ohne das digitale Arbeitsblatt.</li>
-      <li><strong>Hausaufgabe:</strong> Bearbeitet den Rest des Blattes bis zur nächsten Stunde – einschließlich Merkkasten.</li>
     </ul>
   </div>
   <p class="note">Das Blatt vergleichen wir später gemeinsam.</p>
 <div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 2</span><span>5</span></div>
 </section>
 
-<!-- 6 Exit-Ticket -->
+<!-- 6 Zurück zum Einstieg -->
 <section class="slide" data-phase="">
   <div class="top">
-    <div><p class="kicker">Zum Schluss</p><h1>Exit-Ticket</h1></div>
-    <button class="btn" id="solBtn" style="font-size:19px;min-height:44px">Lösungen zeigen</button>
+    <div><p class="kicker">Zurück zum Einstieg</p><h1>Zwei Fragen vom letzten Mal</h1></div>
+    <a class="ih" href="https://lily2627.instahub.org/sql" target="_blank" rel="noopener" style="font-size:22px;flex:none;margin-top:8px">InstaHub-SQL öffnen ↗</a>
   </div>
-  <p>Beantwortet die drei Fragen auf einem Zettel – ohne InstaHub.</p>
-  <div class="grid3" style="flex:1">
-    <div class="card" style="background:var(--p-t)">
-      <h2>1 · Vorhersagen</h2>
-      <div class="code sm">SELECT username, city FROM users ORDER BY city DESC LIMIT 2;</div>
-      <p style="font-size:23px">Wie viele Zeilen hat das Ergebnis? In welcher Reihenfolge stehen die Städte?</p>
-      <p class="sol">Genau 2 Zeilen. Die Städte stehen von Z nach A – es sind die zwei, die im Alphabet am weitesten hinten stehen.</p>
+  <p>Jetzt kennen wir ORDER BY und LIMIT. Wie lautet die Abfrage, die <strong>genau die Antwort</strong> liefert?</p>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="qrow">
+      <span class="num">1</span>
+      <p class="q">Welcher Benutzername steht alphabetisch an erster Stelle?</p>
+      <div class="try frag"><div class="code sm">SELECT username FROM users ORDER BY username LIMIT 1;</div><button class="cp" data-sql="SELECT username FROM users ORDER BY username LIMIT 1;">Kopieren</button></div>
     </div>
-    <div class="card" style="background:var(--i-t)">
-      <h2>2 · Fehler finden</h2>
-      <div class="code sm">SELECT name FROM users ORDER centimeters DSC;</div>
-      <p style="font-size:23px">Welche zwei Fehler stecken in der Abfrage?</p>
-      <p class="sol">BY fehlt nach ORDER. DSC statt DESC.</p>
-    </div>
-    <div class="card" style="background:var(--k-t)">
-      <h2>3 · Selbst schreiben</h2>
-      <p style="font-size:23px">Schreibe eine Abfrage, die den <strong>Benutzernamen</strong> und das <strong>Geburtsdatum</strong> der <strong>3 ältesten</strong> Nutzer zeigt.</p>
-      <p class="sol mono">SELECT username, birthday FROM users ORDER BY birthday LIMIT 3;</p>
+    <div class="qrow">
+      <span class="num">2</span>
+      <p class="q">Wie heißt der größte Nutzer und wie groß ist er?</p>
+      <div class="try frag"><div class="code sm">SELECT name, centimeters FROM users ORDER BY centimeters DESC LIMIT 1;</div><button class="cp" data-sql="SELECT name, centimeters FROM users ORDER BY centimeters DESC LIMIT 1;">Kopieren</button></div>
     </div>
   </div>
-  <div class="box" style="background:var(--panel);border-width:0;display:flex;gap:14px;align-items:center">
-    <p style="font-size:23px"><strong>Abgabe:</strong> Reiter „Abgabe“ im Arbeitsblatt → <span class="fakebtn">PDF erstellen</span> → PDF auf itslearning hochladen.</p>
-  </div>
+  <div class="box frag" style="border-color:var(--r);background:var(--r-t)"><p style="font-weight:700">Was ist jetzt besser als am Anfang der Stunde?</p></div>
 <div class="sfoot"><span>Informatik WPU 10 · SQL mit InstaHub · Stunde 2</span><span>6</span></div>
 </section>
 
@@ -283,7 +273,7 @@ button:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
     else if(e.key==='Home'){show(0);}else if(e.key==='End'){show(slides.length-1);}
   });
 
-  document.getElementById('solBtn').onclick=function(){var s=slides[cur].querySelectorAll('.sol');var on=!(s[0]&&s[0].classList.contains('shown'));
+  var _sb=document.getElementById('solBtn');if(_sb)_sb.onclick=function(){var s=slides[cur].querySelectorAll('.sol');var on=!(s[0]&&s[0].classList.contains('shown'));
     [].forEach.call(s,function(x){x.classList.toggle('shown',on);});this.textContent=on?'Lösungen ausblenden':'Lösungen zeigen';};
 
   [].forEach.call(document.querySelectorAll('.cp'),function(b){b.onclick=function(){var v=b.getAttribute('data-sql');
