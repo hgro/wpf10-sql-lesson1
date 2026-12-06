@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB 4 – Bedingungen verknüpfen und Muster suchen</title>
+<style>
+/*
+VOICE: ruhiges Arbeitsblatt, klar und freundlich
+IDEA: das gedruckte AB 1, digital – Phasenfarben wie auf dem PRIMM-Plakat
+PICTURE: die Aufgaben selbst, jede Phase mit farbigem Buchstaben
+COLOUR and TYPE: Weiß, Tinte #16181D, fünf Phasenfarben; Systemschrift, Mono für SQL
+LAYOUT: eine Spalte, max. 860px, Kopfzeile mit Name und Speicherstatus
+*/
+:root{
+  --ink:#16181D;--muted:#4A4F5A;--line:#C9CCD2;--panel:#F4F5F7;--bg:#FFFFFF;
+  --p:#5B3FA8;--p-t:#EFEBFA;--r:#1F6FB2;--r-t:#E6F0FA;--i:#0D7068;--i-t:#E2F4F2;
+  --m:#A84F06;--m-t:#FCEEE2;--k:#2A6E2E;--k-t:#E7F4E8;--err:#B42318;
+  --sans:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",Consolas,"Cascadia Mono","Courier New",monospace;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#E9EBEF;color:var(--ink);font:17px/1.55 var(--sans)}
+.sheet{max-width:1040px;margin:0 auto;background:var(--bg);min-height:100vh;padding:0 0 60px}
+header.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink);padding:12px 28px 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.bar .t{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bar .right{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.saved{font-size:14px;color:var(--muted)}
+main{padding:24px 28px;display:flex;flex-direction:column;gap:26px}
+h1{margin:0;font-size:34px;line-height:1.1}
+h2{margin:0;font-size:23px;line-height:1.25}
+h3{margin:0;font-size:18px}
+p{margin:0}
+.lead{color:var(--ink)}
+label{font-weight:600}
+input[type=text],textarea{width:100%;font:16px/1.45 var(--sans);color:var(--ink);border:1.5px solid #8A909A;border-radius:10px;padding:10px 12px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+textarea.code,input.code{font-family:var(--mono);font-size:15.5px}
+input:focus,textarea:focus,button:focus-visible,select:focus{outline:3px solid #1F6FB2;outline-offset:2px}
+textarea[readonly]{background:var(--panel);color:var(--muted)}
+.namebox{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.namebox{grid-template-columns:1fr}}
+.prim{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:14px;font-weight:600}
+.lt{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:7px;color:#fff;font-weight:800;font-size:16px;flex:none}
+.task{border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:14px;border:1.5px solid transparent}
+.task-h{display:flex;align-items:center;gap:12px}
+.task-h .lt{width:38px;height:38px;font-size:20px;border-radius:9px}
+.sqlrow{display:flex;gap:8px;align-items:stretch}
+.sql{flex:1;font-family:var(--mono);font-weight:600;font-size:16px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:10px 14px;overflow-x:auto;white-space:pre}
+button{font:600 15px/1.2 var(--sans);cursor:pointer;border-radius:10px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);min-height:44px;padding:0 14px;display:inline-flex;align-items:center;gap:8px}
+button.solid{background:var(--ink);color:#fff}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.copy{flex:none}
+button.copy.ok{background:var(--k);border-color:var(--k);color:#fff}
+.sub{display:flex;flex-direction:column;gap:12px;background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.helps{display:flex;flex-wrap:wrap;gap:8px}
+.helps button{min-height:40px;font-size:14px;border-width:1.5px}
+.helpbox{display:none;border-left:0;border-radius:10px;padding:10px 14px;font-size:16px;background:#FFF8E1;border:1.5px solid #C99A06}
+.helpbox.sol{background:var(--k-t);border-color:var(--k)}
+.helpbox.show{display:block}
+.helpbox b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.note{font-size:14px;color:var(--muted)}
+.stop{border:2px dashed var(--p);border-radius:12px;padding:12px 14px;font-size:15.5px}
+.lockmsg{background:var(--panel);border-radius:10px;padding:12px 14px;font-size:15.5px;color:var(--muted)}
+table.cmp{width:100%;border-collapse:collapse}
+table.cmp th,table.cmp td{border:1.5px solid var(--ink);padding:8px;vertical-align:top;text-align:left;font-size:15px}
+table.cmp th{background:var(--panel)}
+.mark{display:flex;gap:6px}
+.mark label{display:inline-flex;align-items:center;justify-content:center;min-width:52px;min-height:44px;border:1.5px solid #8A909A;border-radius:10px;cursor:pointer;font-size:22px;font-weight:800;background:#fff}
+.mark input{position:absolute;opacity:0;pointer-events:none}
+.mark input:checked+span{color:#fff}
+.mark label.y:has(input:checked){background:var(--k);border-color:var(--k);color:#fff}
+.mark label.n:has(input:checked){background:var(--err);border-color:var(--err);color:#fff}
+@media(max-width:600px){table.cmp thead{display:none}table.cmp tr{display:grid;padding:8px 0}table.cmp td{border:0;padding:4px 0}table.cmp tr{border-bottom:1.5px solid var(--ink)}}
+.gaptext{line-height:2.4;font-size:17px}
+.gaptext input{display:inline-block;width:180px;padding:4px 8px;border-radius:6px;font-size:16px}
+.gaptext input.right{border-color:var(--k);background:var(--k-t)}
+.gaptext input.wrong{border-color:var(--err);background:#FDECEA}
+.bank{display:none;flex-wrap:wrap;gap:6px}
+.bank.show{display:flex}
+.bank span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:15px}
+.zgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.zgrid{grid-template-columns:1fr}}
+.z{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;padding:8px;min-height:44px;background:#fff;color:var(--ink)}
+.export{border:2px solid var(--ink);border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;gap:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px 4px;width:100%;padding-top:4px}
+.tabs button{flex:none;min-height:42px;border-radius:10px 10px 0 0;border:1.5px solid var(--line);border-bottom:none;background:var(--panel);font-size:14px;padding:0 8px;gap:5px}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs .dot{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;color:#fff;font-size:12px;font-weight:800}
+.tabs button.locked{color:#8A909A;background:#fff;border-style:dashed;border-bottom:none}
+.tabs .done{font-size:13px;color:var(--k);font-weight:800}
+.tabs button[aria-selected=true] .done{color:#9FE0A3}
+.panel{display:none;flex-direction:column;gap:22px}
+.panel.on{display:flex}
+.pnav{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.ihlink{display:inline-flex;align-items:center;gap:5px;align-self:flex-start;font-size:14.5px;font-weight:600;color:var(--r);text-decoration:underline;text-underline-offset:3px;padding:6px 0;min-height:32px}
+.ihlink:hover{color:#16518A}
+.task-h .ihlink{margin-left:auto}
+#t-a4 .helpbox,.nocopy,#t-a3 .helpbox{user-select:none;-webkit-user-select:none}
+.pt{border-collapse:collapse;min-width:100%}
+.pt th,.pt td{border:1.5px solid var(--ink);padding:6px;min-width:150px}
+.pt th{background:var(--p-t)}
+.pt th input{font-family:var(--mono);font-weight:700;font-size:15px;padding:6px 8px;border-radius:6px}
+.pt td{color:#8A909A;text-align:center;height:34px;background:#fff}
+.xt th,.xt td{min-width:120px}
+.xt .xcorner{min-width:0;width:90px;background:#F4F5F7;font-family:var(--sans);font-size:13px;font-weight:600;color:var(--muted);text-align:center}
+.xt th{font-family:var(--mono);font-size:15px}
+.xt td{color:var(--ink);font-size:15px}
+.xl{display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.xl input{width:20px;height:20px;accent-color:#B42318;cursor:pointer}
+.xt th.gone span,.xt td.gone,.xt tr.gone td:not(.xcorner){text-decoration:line-through;text-decoration-color:#B42318;text-decoration-thickness:2px;color:#9AA0A8;background:#FBEAEA}
+.pt td.pvcell{padding:4px}.pt td input{font-weight:600;font-size:15px;padding:6px 8px;border-radius:6px;color:var(--ink)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px}
+.fchips label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1.5px solid #8A909A;border-radius:999px;background:#fff;font-weight:600;font-size:15px;cursor:pointer}
+.fopt{position:relative;display:inline-flex;align-items:center;gap:3px}
+.fopt:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:calc(100% + 8px);width:max-content;max-width:280px;white-space:normal;background:var(--ink);color:#fff;font-size:14px;font-weight:500;line-height:1.4;padding:8px 10px;border-radius:8px;z-index:30;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.fchips input{width:18px;height:18px;accent-color:var(--ink)}
+.fchips label:has(input:checked){background:var(--ink);color:#fff;border-color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.on{opacity:1}
+.danger{border-color:var(--err);color:var(--err)}
+#printView{display:none}
+@media print{
+  body{background:#fff;font-size:11pt}
+  .sheet,.toast{display:none!important}
+  #printView{display:block;color:#000;font:11pt/1.45 var(--sans)}
+  #printView h1{font-size:18pt;margin:0 0 4pt}
+  #printView h2{font-size:12.5pt;margin:12pt 0 4pt;break-after:avoid}
+  #printView .meta{font-size:10pt;margin-bottom:8pt}
+  #printView .ans{border:1pt solid #555;border-radius:4pt;padding:4pt 7pt;margin:2pt 0 6pt;white-space:pre-wrap;break-inside:avoid}
+  #printView .q{font-weight:600;margin-top:4pt}
+  #printView .mono{font-family:var(--mono);font-size:10pt}
+  #printView table{border-collapse:collapse;width:100%;break-inside:avoid}
+  #printView td,#printView th{border:1pt solid #555;padding:3pt 5pt;text-align:left;vertical-align:top;font-size:10pt}
+  #printView .stat{margin-top:16pt;border-top:1pt solid #555;padding-top:6pt;font-size:8pt;color:#333;break-inside:avoid}
+  #printView .stat td,#printView .stat th{font-size:8pt;padding:1pt 4pt;border-color:#999}
+  @page{margin:16mm}
+}
+.xl.ok input{accent-color:var(--k)}
+.dt{border-collapse:collapse;width:100%;background:#fff}
+.dt th,.dt td{border:1.5px solid var(--ink);padding:8px;text-align:center;font-size:15px}
+.dt th{background:var(--i-t)}
+.dt td:first-child,.dt th:first-child{text-align:left}
+.dt td.ex{font-family:var(--mono);font-size:13.5px;color:var(--muted);text-align:left}
+.kw{font-family:var(--mono);font-weight:700}
+</style>
+</head>
+<body>
+<div class="sheet">
+<header class="bar">
+  <div><span class="t">Informatik WPU 10 · SQL mit InstaHub · AB 4</span><h1 style="font-size:22px;margin-top:2px">Bedingungen verknüpfen und Muster suchen</h1></div>
+  <div class="right"><span class="saved" id="saved" title="Dein Stand wird automatisch in diesem Browser gespeichert.">Wird automatisch gespeichert</span></div>
+  <nav class="tabs" role="tablist" aria-label="Aufgaben" id="tabs"></nav>
+</header>
+<main>
+<div class="panel" id="t-a1" data-label="Aufgabe 1" data-dot="P,R" data-col="--p,--r">
+<p class="note">Du arbeitest alle Aufgaben allein durch. Dein Stand wird automatisch in diesem Browser gespeichert.</p>
+<section class="task" style="background:var(--p-t)">
+  <div class="task-h"><span class="lt" style="background:var(--p)">P</span><h2>Aufgabe 1a – Vorhersagen: AND oder OR?</h2></div>
+  <ul style="margin:0;padding-left:22px">
+    <li>Lies die beiden Abfragen. Sie unterscheiden sich nur in einem Wort.</li>
+    <li><b>Führe sie noch nicht aus!</b></li>
+    <li>Kreuze in der Beispieltabelle an, welche Datensätze bei der jeweiligen Abfrage <b>übrig bleiben</b>.</li>
+  </ul>
+  <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; AND centimeters &gt; 170;</div></div>
+  <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; OR centimeters &gt; 170;</div></div>
+  <div class="sub">
+    <p style="font-weight:600">Beispieltabelle (ausgedachte Nutzer)</p>
+    <div style="overflow-x:auto"><table class="pt xt" aria-label="Beispieltabelle"><thead><tr><th>username</th><th>city</th><th>centimeters</th><th class="xcorner" style="width:120px">bleibt bei <span class="kw">AND</span></th><th class="xcorner" style="width:120px">bleibt bei <span class="kw">OR</span></th></tr></thead><tbody id="xBody"></tbody></table></div>
+    <div class="helps" data-help="p"></div>
+  </div>
+  <div class="stop">Wenn du fertig angekreuzt hast: <b>Vorhersage abgeben</b>. Danach kannst du sie nicht mehr ändern – erst dann geht es mit Run weiter.</div>
+  <div><button class="solid" id="lockP">Vorhersage abgeben</button></div>
+</section>
+
+<section class="task" style="background:var(--r-t)" id="runSec">
+  <div class="task-h"><span class="lt" style="background:var(--r)">R</span><h2>Aufgabe 1b – Ausführen und vergleichen</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div class="lockmsg" id="runLock">Gib zuerst deine Vorhersage in Aufgabe 1a ab.</div>
+  <div id="runBody" style="display:none;flex-direction:column;gap:14px">
+    <ol style="margin:0;padding-left:22px">
+      <li>Führe beide Abfragen in InstaHub aus.</li>
+      <li>Vergleiche die Ergebnisse: Welche Datensätze erscheinen jeweils?</li>
+    </ol>
+    <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; AND centimeters &gt; 170;</div><button class="copy" data-sql="SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; AND centimeters &gt; 170;">Kopieren</button></div>
+    <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; OR centimeters &gt; 170;</div><button class="copy" data-sql="SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; OR centimeters &gt; 170;">Kopieren</button></div>
+    <div><label for="r1">Welche Abfrage liefert mehr Datensätze? Warum?</label><textarea id="r1" data-k="r1" placeholder="Meine Beobachtung …"></textarea></div>
+    <div><label for="r2">Ergänze die Regel: Bei AND bleibt ein Datensatz übrig, wenn … Bei OR bleibt ein Datensatz übrig, wenn …</label><textarea id="r2" data-k="r2" placeholder="Bei AND … Bei OR …"></textarea></div>
+    <div class="helps" data-help="r2"></div>
+  </div>
+</section>
+</div>
+
+<div class="panel" id="t-a2" data-label="Aufgabe 2" data-dot="I" data-col="--i">
+<section class="task" style="background:var(--i-t)">
+  <div class="task-h"><span class="lt" style="background:var(--i)">I</span><h2>Aufgabe 2a – Untersuchen</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <ul style="margin:0;padding-left:22px">
+    <li>Schaue dir jeweils die Abfrage an und überlege kurz, was passieren wird.</li>
+    <li>Kopiere die Abfrage, führe sie aus und notiere deine Beobachtung.</li>
+  </ul>
+  <div id="invList" style="display:flex;flex-direction:column;gap:12px"></div>
+</section>
+<section class="task" style="background:var(--i-t)">
+  <div class="task-h"><span class="lt" style="background:var(--i)">I</span><h2>Aufgabe 2b – Welche Bedingung passt zu welchem Datentyp?</h2></div>
+  <p style="margin:0">Du kennst die Datentypen aus der Stunde zu Tabellen. Kreuze an, welche Vergleiche für den jeweiligen Datentyp <b>sinnvoll</b> sind. Probiere bei Bedarf in InstaHub aus.</p>
+  <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Datentyp</th><th>Beispielspalte</th><th><span class="kw">=</span> / <span class="kw">&lt;&gt;</span></th><th><span class="kw">&lt;</span> / <span class="kw">&gt;</span></th><th><span class="kw">LIKE</span></th></tr></thead><tbody id="dtBody"></tbody></table></div>
+  <div><label for="dtw">Was ist dir aufgefallen? Nenne eine Besonderheit (z. B. Anführungszeichen, Datum, Wahrheitswert).</label><textarea id="dtw" data-k="dtw" placeholder="Mir ist aufgefallen …"></textarea></div>
+  <div class="helps" data-help="dt"></div>
+</section>
+</div>
+
+<div class="panel" id="t-a3" data-label="Aufgabe 3" data-dot="M" data-col="--m">
+<section class="task" style="background:var(--m-t)">
+  <div class="task-h"><span class="lt" style="background:var(--m)">M</span><h2>Aufgabe 3 – Verändern</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <ul style="margin:0;padding-left:22px">
+    <li>Verändere jeweils die angegebene Abfrage. Die Aufgaben werden von a nach c etwas schwieriger.</li>
+    <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
+  </ul>
+  <div id="modBox" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+</div>
+
+<div class="panel" id="t-a4" data-label="Aufgabe 4" data-dot="M" data-col="--k">
+<section class="task" style="background:var(--k-t)">
+  <div class="task-h"><span class="lt" style="background:var(--k)">M</span><h2>Aufgabe 4 – Selbst schreiben</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; WHERE &lt;Bedingung 1&gt; AND/OR &lt;Bedingung 2&gt;;</div></div>
+  <p class="note">Muster: Eine Bedingung kann auch <b class="kw">LIKE</b> mit <b class="kw">%</b> verwenden. Die Aufgaben werden von a nach c etwas schwieriger.</p>
+  <div id="makeBox" style="display:flex;flex-direction:column;gap:14px"></div>
+</section>
+</div>
+
+<div class="panel" id="t-zus" data-label="Übungen">
+<section class="task" style="background:#E4E7EC">
+  <div class="task-h"><h2>Übungen – Antworten aus der Datenbank</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <ul style="margin:0;padding-left:22px">
+    <li>Beantworte die Fragen mit einer Abfrage. Notiere jeweils deine Abfrage und deine Antwort.</li>
+    <li>Bearbeite die Übungen 1 bis 4. Übung 5 mit <b>*</b> ist für Profis.</li>
+    <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
+  </ul>
+  <div class="zgrid" id="zList"></div>
+</section>
+</div>
+
+<div class="panel" id="t-abg" data-label="Abgabe">
+<section class="export" id="exportSec">
+  <h2>Abgabe als PDF</h2>
+  <p>Wenn du fertig bist: Klicke auf <b>PDF erstellen</b>. Wähle im Druckfenster als Ziel <b>„Als PDF speichern“</b> und lade die Datei im LMS hoch. Der Dateiname wird automatisch vorgeschlagen.</p>
+  <div><label for="refl">Was habe ich heute gelernt – und was ist mir noch unklar?</label><textarea id="refl" data-k="refl"></textarea></div>
+  <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="solid" id="pdf">PDF erstellen</button><button class="danger" id="resetBtn">Alles löschen und neu beginnen</button></div>
+  <p class="note" id="exportMsg"></p>
+</section>
+</div>
+</main>
+</div>
+
+<div id="printView"></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const KEY='ab4-sql-bedingungen-v1';
+let S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){S={};}
+S.v=S.v||{};S.help=S.help||{};S.sol=S.sol||{};S.solSnap=S.solSnap||{};S.copies=S.copies||0;S.mark=S.mark||{};
+if(!S.started)S.started=Date.now();
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saveT=null;
+function save(){S.updated=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S));const d=new Date(S.updated);$('#saved').textContent='Gespeichert '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});}catch(e){$('#saved').textContent='Speichern nicht möglich';}}
+function saveSoon(){clearTimeout(saveT);saveT=setTimeout(save,300);}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),1600);}
+
+
+/* ---------- Daten ---------- */
+const XR=[['lena_liest','Düsseldorf','172'],['tom.tanzt','Düsseldorf','165'],['bergfex','Zürich','190'],['hafenkind','Hamburg','168']];
+const XA=[true,false,false,false], XO=[true,true,true,false];
+const INV=[
+  {k:'i1',t:'I1 · OR genauer ansehen',sql:"SELECT username, gender, city FROM users WHERE gender = 'female' OR city = 'Berlin';",q:'Warum erscheinen auch Nutzer, die nicht female sind? Was müsstest du ändern, damit nur Frauen aus Berlin erscheinen?'},
+  {k:'i2',t:'I2 · Ein neues Wort: LIKE',sql:"SELECT username FROM users WHERE username LIKE 'b%';",q:'Was haben alle Benutzernamen gemeinsam? Was bedeutet das Zeichen % ?'},
+  {k:'i3',t:'I3 · Das % an einer anderen Stelle',sql:"SELECT username FROM users WHERE username LIKE '%foto%';",q:'Was ändert sich, wenn das % vorne und hinten steht?'},
+  {k:'i4',t:'I4 · Am Ende',sql:"SELECT DISTINCT city FROM users WHERE city LIKE '%en';",q:'Welche Städte erscheinen? Beschreibe, was \'%en\' bedeutet. (DISTINCT zeigt jede Stadt nur einmal.)'}
+];
+const DT=[
+  {n:'Ganze Zahl',ex:"centimeters",s:[1,1,0]},
+  {n:'Dezimalzahl',ex:"z. B. ein Preis (gibt es in InstaHub nicht)",s:[1,1,0]},
+  {n:'Text',ex:"city",s:[1,0,1]},
+  {n:'Wahrheitswert',ex:"is_active",s:[1,0,0]},
+  {n:'Datum',ex:"birthday",s:[1,1,0]}
+];
+const MODS=[
+  {k:'mod',t:'3a · Anderer Anfang',base:"SELECT username FROM users WHERE username LIKE 'b%';",q:'Verändere die Abfrage so, dass alle Benutzernamen angezeigt werden, die mit <b>m</b> beginnen.'},
+  {k:'mod2',t:'3b · Irgendwo im Wort',base:"SELECT username FROM users WHERE username LIKE 'm%';",q:'Verändere die Abfrage so, dass alle Benutzernamen angezeigt werden, die die Buchstabenfolge <b>welt</b> <b>irgendwo</b> enthalten.'},
+  {k:'mod3',t:'3c · Eine zweite Bedingung',base:"SELECT username, city FROM users WHERE city = 'Berlin';",q:'Verändere die Abfrage so, dass alle Nutzer angezeigt werden, die aus <b>Berlin oder aus Hamburg</b> kommen.'}
+];
+const MAKES=[
+  {k:'make',t:'4a · Zwei Bedingungen',q:'Zeige <b>Benutzername, Stadt und Größe</b> aller Nutzer, die aus <b>Düsseldorf</b> kommen <b>und</b> größer als <b>175 cm</b> sind.'},
+  {k:'make2',t:'4b · Fragen in Kommentaren',q:'Zeige den <b>Text</b> aller <b>Kommentare</b>, die ein <b>Fragezeichen</b> enthalten.'},
+  {k:'make3',t:'4c · Datum und Text kombiniert',q:'Zeige <b>Benutzername, Land und Geburtstag</b> von <b>5 Nutzern</b>, die <b>vor dem 1. Januar 2007</b> geboren sind <b>und nicht</b> aus Deutschland kommen.'}
+];
+const Z=[
+  {k:'z1',t:'Wie viele Nutzer kommen aus der Schweiz oder aus Österreich?'},
+  {k:'z2',t:'Welche Städte beginnen mit „B“? Nenne drei verschiedene.'},
+  {k:'z3',t:'Zeige alle Kommentare zum Foto mit der ID 1190, die das Wort „Buch“ enthalten. Wie viele sind es?'},
+  {k:'z4',t:'Welche Nutzer sind genau 180 cm groß oder kleiner als 150 cm? Nenne zwei.'},
+  {k:'z5',s:' *',opt:true,t:'Neben % gibt es bei LIKE noch den Unterstrich _ . Er steht für genau ein Zeichen. Finde alle Benutzernamen, die genau 5 Zeichen lang sind.'}
+];
+const HELP={
+  p:{title:'Vorhersage',h:['AND heißt „und“, OR heißt „oder“. Prüfe für jeden Datensatz beide Bedingungen einzeln: Kommt er aus Düsseldorf? Ist er größer als 170?']},
+  r2:{title:'Regel',h:['Schau dir bei AND die Ergebnisse an: Erfüllen alle Zeilen beide Bedingungen?','Suche bei OR eine Zeile, die nur eine der beiden Bedingungen erfüllt.'],sol:'Bei AND bleibt ein Datensatz nur übrig, wenn beide Bedingungen erfüllt sind. Bei OR reicht es, wenn mindestens eine Bedingung erfüllt ist – deshalb liefert OR mehr Datensätze. Beispieltabelle: AND → nur lena_liest; OR → lena_liest, tom.tanzt, bergfex (hafenkind fällt weg: weder Düsseldorf noch über 170 cm).'},
+  i1:{title:'I1',h:['Prüfe für einen männlichen Nutzer im Ergebnis: Welche der beiden Bedingungen erfüllt er?','Bei OR reicht eine Bedingung. Welches Wort verlangt, dass beide gelten?'],sol:'Bei OR reicht eine Bedingung: Es erscheinen alle Frauen und alle Nutzer aus Berlin. Nur Frauen aus Berlin: WHERE gender = \'female\' AND city = \'Berlin\'.'},
+  i2:{title:'I2',h:['Schau dir den ersten Buchstaben aller Benutzernamen an.','Hinter dem b steht ein %. Wie lang ist der Rest der Namen?'],sol:'Alle Benutzernamen beginnen mit b. Das % steht für beliebig viele (auch gar keine) beliebige Zeichen. LIKE vergleicht Text mit einem Muster.'},
+  i3:{title:'I3',h:['Wo im Namen steht „foto“ – am Anfang, in der Mitte oder am Ende?','Ein % vorne erlaubt beliebige Zeichen davor, ein % hinten beliebige Zeichen danach.'],sol:"'%foto%' findet alle Namen, die „foto“ irgendwo enthalten – am Anfang, in der Mitte oder am Ende."},
+  i4:{title:'I4',h:['Schau dir die letzten beiden Buchstaben der Städte an.','Das % steht diesmal nur vorne.'],sol:"'%en' findet alle Werte, die mit „en“ enden, z. B. München."},
+  dt:{title:'Datentypen',h:['Zahlen und Datumswerte kann man der Größe nach vergleichen: früher = kleiner. Bei Text ist LIKE das Werkzeug für Muster.','Ein Wahrheitswert hat nur zwei Werte (wahr/falsch, in InstaHub 1/0). Größer oder kleiner ergibt da keinen Sinn.'],sol:'Ganze Zahl und Dezimalzahl: =, <>, <, > (Dezimalzahlen mit Punkt: 9.99). Text: = und <> sowie LIKE für Muster; Text steht in Anführungszeichen. Wahrheitswert: nur = und <> (z. B. is_active = 1). Datum: =, <>, <, > (früher = kleiner); Datum steht im Format JJJJ-MM-TT in Anführungszeichen.'},
+  mod:{title:'Aufgabe 3a',h:['Du musst nur einen Buchstaben im Muster ändern.','Das % bleibt hinten stehen: \'m%\'.'],sol:"SELECT username FROM users WHERE username LIKE 'm%';"},
+  mod2:{title:'Aufgabe 3b',h:['„Irgendwo“ bedeutet: Vor und nach dem Wort dürfen beliebige Zeichen stehen.','Setze vor und hinter welt ein %.'],sol:"SELECT username FROM users WHERE username LIKE '%welt%';"},
+  mod3:{title:'Aufgabe 3c',h:['Hänge eine zweite Bedingung an. Soll ein Nutzer beide erfüllen – oder reicht eine?','Ein Nutzer kann nicht gleichzeitig aus Berlin und aus Hamburg kommen. Verwende OR und schreibe die Spalte city noch einmal.'],sol:"SELECT username, city FROM users WHERE city = 'Berlin' OR city = 'Hamburg';"},
+  make:{title:'Aufgabe 4a',h:['Beide Bedingungen sollen gleichzeitig gelten. Welches Wort brauchst du?','city = \'Düsseldorf\' AND centimeters > 175. Text in Anführungszeichen, Zahl ohne.'],sol:"SELECT username, city, centimeters FROM users WHERE city = 'Düsseldorf' AND centimeters > 175;"},
+  make2:{title:'Aufgabe 4b',h:['Die Kommentare stehen in der Tabelle comments, der Text in der Spalte body.','Das Fragezeichen darf irgendwo im Text stehen: LIKE mit % vorne und hinten.'],sol:"SELECT body FROM comments WHERE body LIKE '%?%';"},
+  make3:{title:'Aufgabe 4c',h:['Zerlege die Aufgabe: 1. Bedingung zum Datum, 2. Bedingung zum Land, 3. nur 5 Zeilen. Beide Bedingungen sollen gelten.','birthday < \'2007-01-01\' AND country <> \'Deutschland\', danach LIMIT 5.'],sol:"SELECT username, country, birthday FROM users WHERE birthday < '2007-01-01' AND country <> 'Deutschland' LIMIT 5;"},
+  z1:{title:'Übung 1',h:['Das Land steht in der Spalte country. Eine der beiden Bedingungen reicht.','Zähle die Zeilen im Ergebnis.'],sol:"SELECT username, country FROM users WHERE country = 'Schweiz' OR country = 'Österreich';"},
+  z2:{title:'Übung 2',h:['Die Stadt steht in der Spalte city. Welches Muster passt zu „beginnt mit B“?','Mit DISTINCT erscheint jede Stadt nur einmal: SELECT DISTINCT city …'],sol:"SELECT DISTINCT city FROM users WHERE city LIKE 'B%';"},
+  z3:{title:'Übung 3',h:['Zwei Bedingungen: das richtige Foto und das Wort im Text. Beide sollen gelten.','photo_id = 1190 AND body LIKE \'%Buch%\''],sol:"SELECT body FROM comments WHERE photo_id = 1190 AND body LIKE '%Buch%';"},
+  z4:{title:'Übung 4',h:['Zwei Bedingungen mit Zahlen. Muss ein Nutzer beide erfüllen?','centimeters = 180 OR centimeters < 150'],sol:'SELECT username, centimeters FROM users WHERE centimeters = 180 OR centimeters < 150;'},
+  z5:{title:'Übung 5 *',h:['Jeder Unterstrich steht für genau ein Zeichen. Wie viele brauchst du für 5 Zeichen?','Fünf Unterstriche in Anführungszeichen, ohne %.'],sol:"SELECT username FROM users WHERE username LIKE '_____';"}
+};
+
+/* ---------- Aufbau ---------- */
+$('#invList').innerHTML=INV.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3>
+<div class="sqlrow"><div class="sql">${esc(x.sql)}</div><button class="copy" data-sql="${esc(x.sql)}">Kopieren</button></div>
+<div><label for="${x.k}">${esc(x.q)}</label><textarea id="${x.k}" data-k="${x.k}" placeholder="Meine Beobachtung …"></textarea></div>
+<div class="helps" data-help="${x.k}"></div></div>`).join('');
+$('#modBox').innerHTML=MODS.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3><p style="margin:0">${x.q}</p>
+<div class="sqlrow nocopy"><div class="sql">${esc(x.base)}</div></div>
+<div><label for="${x.k}">Meine Abfrage</label><textarea class="code" id="${x.k}" data-k="${x.k}" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="${x.k}">Meine Abfrage kopieren</button></div>
+<div class="helps" data-help="${x.k}"></div></div>`).join('');
+$('#makeBox').innerHTML=MAKES.map(x=>`<div class="sub"><h3>${esc(x.t)}</h3><p style="margin:0">${x.q}</p>
+<div><label for="${x.k}">Meine Abfrage</label><textarea class="code" id="${x.k}" data-k="${x.k}" placeholder="SELECT …"></textarea></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><button class="copy" data-from="${x.k}">Meine Abfrage kopieren</button></div>
+<div class="helps" data-help="${x.k}"></div></div>`).join('');
+$('#zList').innerHTML=Z.map((z,i)=>`<div class="z"><h3>Übung ${i+1}${z.s||''}</h3><p>${esc(z.t)}</p>
+<label class="note" for="${z.k}q" style="font-weight:600;color:var(--ink)">Meine Abfrage</label>
+<textarea class="code" id="${z.k}q" data-k="${z.k}q" placeholder="SELECT …" style="min-height:52px"></textarea>
+<label class="note" for="${z.k}a" style="font-weight:600;color:var(--ink)">Meine Antwort</label>
+<textarea id="${z.k}a" data-k="${z.k}a" placeholder="Meine Antwort …" style="min-height:44px"></textarea>
+<div class="helps" data-help="${z.k}"></div></div>`).join('');
+
+/* Datentyp-Tabelle */
+if(!Array.isArray(S.dt)||S.dt.length!==DT.length)S.dt=DT.map(()=>[false,false,false]);
+function renderDT(){
+  $('#dtBody').innerHTML=DT.map((d,i)=>`<tr><td><b>${esc(d.n)}</b></td><td class="ex">${esc(d.ex)}</td>`+[0,1,2].map(j=>`<td><label class="xl ok"><input type="checkbox" data-dt="${i},${j}" ${S.dt[i][j]?'checked':''} aria-label="${esc(d.n)} Spalte ${j+1}"></label></td>`).join('')+'</tr>').join('');
+  $$('[data-dt]').forEach(c=>c.addEventListener('change',()=>{const [i,j]=c.dataset.dt.split(',').map(Number);S.dt[i][j]=c.checked;S.v.dtx=JSON.stringify(S.dt);save();if(typeof renderTabs==='function')renderTabs();}));
+}
+renderDT();
+
+/* Hilfe-Leisten */
+function answerOf(k){if(/^z\d$/.test(k))return S.v[k+'q']||'';if(k==='p')return JSON.stringify([S.pa,S.po]);if(k==='dt')return (S.v.dtw||'')+JSON.stringify(S.dt);return S.v[k]||'';}
+function renderHelps(box){
+  const k=box.dataset.help,H=HELP[k],lvl=S.help[k]||0,n=H.h.length;
+  let btns='',boxes='';
+  H.h.forEach((t,i)=>{btns+=`<button data-hk="${k}" data-lv="${i+1}" ${i>lvl?'disabled':''}>${i<lvl?'✓ ':''}Hilfe ${i+1}</button>`;});
+  if(H.sol)btns+=`<button data-sk="${k}" ${lvl<H.h.length&&!S.sol[k]?'disabled title="Erst nach Hilfe 2"':''}>${S.sol[k]?'✓ ':''}Lösung</button>`;
+  H.h.forEach((t,i)=>{boxes+=`<div class="helpbox ${i<lvl?'show':''}"><b>Hilfe ${i+1}</b>${esc(t)}</div>`;});
+  if(H.sol)boxes+=`<div class="helpbox sol ${S.sol[k]?'show':''}"><b>Lösung</b><span style="${/^(mod|make)\d?$/.test(k)||/^z\d$/.test(k)?'font-family:var(--mono)':''}">${esc(H.sol)}</span></div>`;
+  box.className='';
+  box.innerHTML=`<div class="helps">${btns}</div><div style="display:flex;flex-direction:column;gap:8px;margin-top:${(lvl||S.sol[k])?'10px':'0'}">${boxes}</div>`;
+}
+$$('[data-help]').forEach(renderHelps);
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.hk){const k=b.dataset.hk,lv=+b.dataset.lv;if((S.help[k]||0)<lv){S.help[k]=lv;save();}renderHelps(b.closest('[data-help]'));return;}
+  if(b.dataset.sk){const k=b.dataset.sk;
+    if(S.sol[k]){return;}
+    if((S.help[k]||0)<HELP[k].h.length){toast('Öffne zuerst Hilfe '+HELP[k].h.length+'.');return;}
+    if(answerOf(k).trim().length<3){toast('Schreibe zuerst deine eigene Antwort auf.');return;}
+    S.sol[k]=true;S.solSnap[k]=answerOf(k);save();renderHelps(b.closest('[data-help]'));return;}
+  if(b.classList.contains('copy')){
+    let txt=b.dataset.sql||'';
+    if(b.dataset.from)txt=$('#'+b.dataset.from).value;
+    if(b.dataset.fromK)txt=($(`[data-k="${b.dataset.fromK}"]`)||{}).value||'';
+    if(!txt.trim()){toast('Da steht noch keine Abfrage.');return;}
+    copyText(txt).then(ok=>{if(ok){S.copies++;save();b.classList.add('ok');const o=b.textContent;b.textContent='Kopiert ✓';setTimeout(()=>{b.classList.remove('ok');b.textContent=o;},1400);}else toast('Kopieren nicht möglich – bitte markieren und Strg + C.');});
+  }
+});
+function copyText(t){
+  if(navigator.clipboard&&window.isSecureContext){return navigator.clipboard.writeText(t).then(()=>true,()=>fallback(t));}
+  return Promise.resolve(fallback(t));
+}
+function fallback(t){try{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();const ok=document.execCommand('copy');a.remove();return ok;}catch(e){return false;}}
+
+/* Felder binden */
+function mirror(){$$('[data-mirror]').forEach(m=>{m.textContent=S.v[m.dataset.mirror]||'–';});}
+$$('[data-k]').forEach(el=>{
+  const k=el.dataset.k;
+  if(S.v[k]!=null)el.value=S.v[k];
+  el.addEventListener('input',()=>{S.v[k]=el.value;mirror();saveSoon();});
+  el.addEventListener('change',()=>{S.v[k]=el.value;saveSoon();});
+});
+$$('[data-mark]').forEach(r=>{const k=r.dataset.mark;if(S.mark[k]===r.value)r.checked=true;r.addEventListener('change',()=>{S.mark[k]=r.value;save();if(typeof renderTabs==='function')renderTabs();});});
+mirror();
+
+
+/* Vorhersage: Beispieltabelle */
+if(!Array.isArray(S.pa)||S.pa.length!==XR.length)S.pa=XR.map(()=>false);
+if(!Array.isArray(S.po)||S.po.length!==XR.length)S.po=XR.map(()=>false);
+function renderX(){
+  const lk=!!S.pLocked;
+  $('#xBody').innerHTML=XR.map((r,j)=>`<tr>${r.map(v=>`<td>${esc(v)}</td>`).join('')}<td class="xcorner"><label class="xl ok"><input type="checkbox" data-pa="${j}" ${S.pa[j]?'checked':''} ${lk?'disabled':''} aria-label="${r[0]} bleibt bei AND"></label></td><td class="xcorner"><label class="xl ok"><input type="checkbox" data-po="${j}" ${S.po[j]?'checked':''} ${lk?'disabled':''} aria-label="${r[0]} bleibt bei OR"></label></td></tr>`).join('');
+  $$('[data-pa]').forEach(c=>c.addEventListener('change',()=>{S.pa[+c.dataset.pa]=c.checked;save();}));
+  $$('[data-po]').forEach(c=>c.addEventListener('change',()=>{S.po[+c.dataset.po]=c.checked;save();}));
+}
+function applyLock(){
+  const locked=!!S.pLocked;renderX();
+  $('#lockP').disabled=locked;$('#lockP').textContent=locked?'Vorhersage abgegeben ✓':'Vorhersage abgeben';
+  $('#runLock').style.display=locked?'none':'block';$('#runBody').style.display=locked?'flex':'none';
+}
+$('#lockP').onclick=()=>{
+  if(!S.pa.some(Boolean)&&!S.po.some(Boolean)){toast('Kreuze an, welche Datensätze übrig bleiben.');return;}
+  S.pLocked=true;S.pLockedAt=Date.now();save();applyLock();if(typeof renderTabs==='function')renderTabs();toast('Vorhersage abgegeben – weiter mit Run.');
+  $('#runSec').scrollIntoView({behavior:'smooth',block:'start'});
+};
+applyLock();
+
+/* Aufgabe 3: vorgegebene Abfrage, Hilfen und Lösung nicht kopierbar */
+{const no=e=>{e.preventDefault();toast('Diese Abfrage bitte selbst abtippen.');};
+ $$('#t-a3 .nocopy, #t-a3 [data-help]').forEach(el=>['copy','cut','dragstart'].forEach(ev=>el.addEventListener(ev,no)));}
+
+/* Tabs */
+const panels=$$('.panel');
+const LOCK='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+function filled(k){return (S.v[k]||'').trim().length>=3;}
+function missingOf(id){
+  switch(id){
+    case 't-a1': if(!S.pLocked)return 'Gib zuerst deine Vorhersage ab (Aufgabe 1a).';
+      return (!filled('r1')||!filled('r2'))?'Beantworte in Aufgabe 1b beide Fragen.':'';
+    case 't-a2':{const m=INV.filter(x=>!filled(x.k)).map(x=>x.k.toUpperCase());if(m.length)return 'Notiere noch deine Beobachtung zu '+m.join(', ')+'.';
+      if(!S.dt.every(r=>r.some(Boolean)))return 'Kreuze in Aufgabe 2b in jeder Zeile mindestens einen Vergleich an.';return '';}
+    case 't-a3':{const m=MODS.filter(x=>!filled(x.k)).map(x=>x.t.split(' ')[0]);return m.length?'Schreibe noch deine Abfrage zu '+m.join(', ')+' auf.':'';}
+    case 't-a4':{const m=MAKES.filter(x=>!filled(x.k)).map(x=>x.t.split(' ')[0]);return m.length?'Schreibe noch deine Abfrage zu '+m.join(', ')+' auf.':'';}
+    case 't-zus':{const m=Z.filter(z=>!z.opt).map((z,i)=>(!filled(z.k+'q')||!(S.v[z.k+'a']||'').trim())?'Ü'+(i+1):'').filter(Boolean);return m.length?'Notiere noch Abfrage und Antwort zu '+m.join(', ')+'.':'';}
+    default: return '';
+  }
+}
+function doneOf(id){if(id==='t-ein')return false;if(id==='t-abg')return false;return !missingOf(id);}
+function curIdx(){return Math.max(0,panels.findIndex(p=>p.classList.contains('on')));}
+function blockerBefore(i){for(let j=0;j<i;j++){if(panels[j].id==='t-aus')continue;const m=missingOf(panels[j].id);if(m)return {j,m};}return null;}
+const TEACH=(()=>{try{return new URLSearchParams(location.search).has('lehrer');}catch(e){return false;}})();
+function canOpen(i){if(TEACH||panels[i].id==='t-abg')return true;return !blockerBefore(i);}
+function dots(pn){if(!pn.dataset.dot)return '';const L=pn.dataset.dot.split(','),C=pn.dataset.col.split(',');return L.map((l,i)=>`<span class="dot" style="background:var(${C[i]})">${l}</span>`).join('');}
+function renderTabs(){
+  $('#tabs').innerHTML=panels.map((pn,i)=>{const ok=canOpen(i);
+    return `<button role="tab" id="tab-${pn.id}" aria-controls="${pn.id}" aria-selected="${pn.classList.contains('on')}" aria-disabled="${!ok}" class="${ok?'':'locked'}">${ok?'':LOCK}${dots(pn)}${esc(pn.dataset.label)}${doneOf(pn.id)?' <span class="done" aria-label="erledigt">✓</span>':''}</button>`;}).join('');
+  panels.forEach((pn,i)=>{const nav=pn.querySelector('.pnav');if(!nav)return;
+    const back=i>0?`<button data-go="${panels[i-1].id}">← ${esc(panels[i-1].dataset.label)}</button>`:'<span></span>';
+    let fwd='';
+    if(i<panels.length-1){const nx=panels[i+1],ok=canOpen(i+1),m=missingOf(pn.id);
+      fwd=`<div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><button class="solid" data-go="${nx.id}" ${ok?'':'aria-disabled="true" style="opacity:.45"'}>Weiter: ${esc(nx.dataset.label)} →</button>${ok?'':`<span class="note">${esc(m)}</span>`}</div>`;}
+    nav.innerHTML=back+fwd;});
+}
+function openTab(id,scroll){let i=panels.findIndex(p=>p.id===id);if(i<0)i=0;
+  if(!canOpen(i)){const b=blockerBefore(i);toast(b.m);if(curIdx()===i||!panels.some(p=>p.classList.contains('on'))){i=b.j;}else return;}
+  id=panels[i].id;panels.forEach(pn=>pn.classList.toggle('on',pn.id===id));S.tab=id;save();renderTabs();
+  if(scroll!==false)window.scrollTo({top:0});}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)openTab(b.getAttribute('aria-controls'));});
+$('#tabs').addEventListener('keydown',e=>{if(!['ArrowRight','ArrowLeft'].includes(e.key))return;const i=curIdx(),n=i+(e.key==='ArrowRight'?1:-1);if(n<0||n>=panels.length)return;openTab(panels[n].id);const t=$('#tab-'+panels[curIdx()].id);if(t)t.focus();});
+panels.forEach(pn=>{const nav=document.createElement('div');nav.className='pnav';pn.appendChild(nav);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openTab(b.dataset.go);});
+document.addEventListener('input',()=>{clearTimeout(window._rt);window._rt=setTimeout(renderTabs,300);});
+document.addEventListener('change',()=>setTimeout(renderTabs,50));
+openTab(S.tab||panels[0].id,false);
+
+/* Reset (zweistufig) */
+let armed=null;
+$('#resetBtn').onclick=()=>{const b=$('#resetBtn');
+  if(!armed){b.textContent='Wirklich alles löschen? Nochmal klicken';armed=setTimeout(()=>{armed=null;b.textContent='Alles löschen und neu beginnen';},4000);return;}
+  clearTimeout(armed);try{localStorage.removeItem(KEY);}catch(e){}location.reload();};
+
+/* ---------- Export ---------- */
+function A(k){const v=(S.v[k]||'').trim();return v?esc(v):'<i>(keine Antwort)</i>';}
+function changedAfter(k){return S.sol[k]&&S.solSnap[k]!==answerOf(k);}
+function buildPrint(){
+  const dat=new Date().toLocaleDateString('de-DE');
+  let h=`<h1>AB 4 – Bedingungen verknüpfen und Muster suchen</h1><div class="meta">${esc(dat)} · Informatik WPU 10 · SQL mit InstaHub</div>`;
+  h+=`<h2>Aufgabe 1 – Predict und Run</h2><table><tr><th>username</th><th>bleibt bei AND (meine Vorhersage)</th><th>bleibt bei OR (meine Vorhersage)</th></tr>`;
+  XR.forEach((r,j)=>{h+=`<tr><td>${esc(r[0])}</td><td style="text-align:center">${S.pa[j]?'✓':'–'}</td><td style="text-align:center">${S.po[j]?'✓':'–'}</td></tr>`;});
+  h+=`</table><div class="q">Welche Abfrage liefert mehr Datensätze? Warum?</div><div class="ans">${A('r1')}</div><div class="q">Regel AND / OR</div><div class="ans">${A('r2')}</div>`;
+  h+=`<h2>Aufgabe 2 – Investigate</h2>`;
+  INV.forEach(x=>{h+=`<div class="q">${esc(x.t)}: <span class="mono">${esc(x.sql)}</span> – ${esc(x.q)}</div><div class="ans">${A(x.k)}</div>`;});
+  h+=`<div class="q">2b · Datentypen und Bedingungen</div><table><tr><th>Datentyp</th><th>= / &lt;&gt;</th><th>&lt; / &gt;</th><th>LIKE</th></tr>`;
+  DT.forEach((d,i)=>{h+=`<tr><td>${esc(d.n)}</td>${[0,1,2].map(j=>`<td style="text-align:center">${S.dt[i][j]?'✓':'–'}</td>`).join('')}</tr>`;});
+  h+=`</table><div class="ans">${A('dtw')}</div>`;
+  h+=`<h2>Aufgabe 3 – Modify</h2>`;MODS.forEach(x=>{h+=`<div class="q">${esc(x.t)}</div><div class="ans mono">${A(x.k)}</div>`;});
+  h+=`<h2>Aufgabe 4 – Make</h2>`;MAKES.forEach(x=>{h+=`<div class="q">${esc(x.t)}</div><div class="ans mono">${A(x.k)}</div>`;});
+  const zDone=Z.filter(z=>['q','a'].some(s=>(S.v[z.k+s]||'').trim()));
+  if(zDone.length){h+=`<h2>Übungen</h2><table><tr><th style="width:32%">Frage</th><th>Meine Abfrage</th><th style="width:28%">Meine Antwort</th></tr>`;
+    Z.forEach((z,i)=>{if(!zDone.includes(z))return;h+=`<tr><td>Ü${i+1}${z.s||''}: ${esc(z.t)}</td><td class="mono" style="white-space:pre-wrap">${A(z.k+'q')}</td><td style="white-space:pre-wrap">${A(z.k+'a')}</td></tr>`;});h+='</table>';}
+  h+=`<h2>Reflexion</h2><div class="ans">${A('refl')}</div>`;
+  const keys=['p','r2','i1','i2','i3','i4','dt','mod','mod2','mod3','make','make2','make3','z1','z2','z3','z4','z5'];
+  let hTot=0,sTot=0,chg=0;
+  const rows=keys.map(k=>{const l=S.help[k]||0,s=!!S.sol[k],c=changedAfter(k);hTot+=l;if(s)sTot++;if(c)chg++;return `<td>${l?l:'–'}${s?' / L':''}${c?' *':''}</td>`;}).join('');
+  const mins=Math.max(1,Math.round(((S.updated||Date.now())-S.started)/60000));
+  h+=`<div class="stat"><b>Für die Lehrkraft:</b> Hilfen geöffnet ${hTot} · Lösungen angesehen ${sTot} · Antworten nach Lösungsansicht geändert ${chg} · Abfragen kopiert ${S.copies}× · Bearbeitung ca. ${mins} min
+  <table style="margin-top:3pt"><tr><th>Aufgabe</th><th>Vorh.</th><th>Regel</th><th>I1</th><th>I2</th><th>I3</th><th>I4</th><th>2b</th><th>3a</th><th>3b</th><th>3c</th><th>4a</th><th>4b</th><th>4c</th><th>Ü1</th><th>Ü2</th><th>Ü3</th><th>Ü4</th><th>Ü5*</th></tr><tr><th>Hilfen / Lösung</th>${rows}</tr></table>
+  <span>Zahl = höchste geöffnete Hilfestufe · L = Lösung angesehen · * = Antwort danach geändert</span></div>`;
+  $('#printView').innerHTML=h;
+}
+$('#pdf').onclick=()=>{
+  save();buildPrint();
+  const d=new Date(),iso=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const old=document.title;document.title='AB4_SQL_Bedingungen_'+iso;
+  window._pr=false;$('#exportMsg').textContent='';
+  try{window.print();}catch(e){}
+  setTimeout(()=>{if(!window._pr)printBlocked();},1200);
+  setTimeout(()=>{document.title=old;},1500);
+};
+window.addEventListener('beforeprint',()=>{window._pr=true;if(!$('#printView').innerHTML)buildPrint();});
+function printBlocked(){const m=$('#exportMsg');m.innerHTML='';
+  const p1=document.createElement('p');p1.innerHTML='<b>Das Druckfenster wurde hier blockiert.</b> Das passiert, wenn das Arbeitsblatt in einer Vorschau oder eingebettet im LMS angezeigt wird. Dein Stand bleibt gespeichert.';
+  const a=document.createElement('a');a.href=location.href;a.target='_blank';a.rel='noopener';a.textContent='Arbeitsblatt in neuem Tab öffnen';a.style.fontWeight='700';
+  const p2=document.createElement('p');p2.textContent='Klappt das nicht: Datei herunterladen, doppelt anklicken (öffnet im Browser) und dort „PDF erstellen“ klicken.';
+  m.append(p1,a,p2);m.style.color='var(--ink)';}
+if(window.self!==window.top){const n=document.createElement('p');n.className='note';n.style.cssText='background:#FFF8E1;border:1.5px solid #C99A06;border-radius:10px;padding:10px 12px;color:var(--ink)';
+  n.innerHTML='Das Arbeitsblatt läuft gerade eingebettet. Für die PDF-Abgabe öffne es am besten <a href="'+esc(location.href)+'" target="_blank" rel="noopener"><b>in einem eigenen Tab</b></a>.';
+  $('#exportSec').insertBefore(n,$('#exportSec').children[1]);}
+if(S.updated)$('#saved').textContent='Gespeichert '+new Date(S.updated).toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
+}
+</script>
+</body>
+</html>
