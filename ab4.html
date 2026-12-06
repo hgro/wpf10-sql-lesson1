@@ -180,12 +180,12 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <div id="runBody" style="display:none;flex-direction:column;gap:14px">
     <ol style="margin:0;padding-left:22px">
       <li>Führe beide Abfragen in InstaHub aus.</li>
-      <li>Vergleiche die Ergebnisse: Welche Datensätze erscheinen jeweils?</li>
+      <li>Vergleiche die Ergebnisse mit deiner Vorhersage.</li>
     </ol>
     <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; AND centimeters &gt; 170;</div><button class="copy" data-sql="SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; AND centimeters &gt; 170;">Kopieren</button></div>
     <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; OR centimeters &gt; 170;</div><button class="copy" data-sql="SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39; OR centimeters &gt; 170;">Kopieren</button></div>
-    <div><label for="r1">Welche Abfrage liefert mehr Datensätze? Warum?</label><textarea id="r1" data-k="r1" placeholder="Meine Beobachtung …"></textarea></div>
-    <div><label for="r2">Ergänze die Regel: Bei AND bleibt ein Datensatz übrig, wenn … Bei OR bleibt ein Datensatz übrig, wenn …</label><textarea id="r2" data-k="r2" placeholder="Bei AND … Bei OR …"></textarea></div>
+    <div><label for="r1"><b>Vergleiche</b> die Anzahl der Datensätze in beiden Ergebnissen und <b>begründe</b> den Unterschied.</label><textarea id="r1" data-k="r1" placeholder="Meine Beobachtung …"></textarea></div>
+    <div><label for="r2"><b>Formuliere</b> eine Regel: Bei AND bleibt ein Datensatz übrig, wenn … Bei OR bleibt ein Datensatz übrig, wenn …</label><textarea id="r2" data-k="r2" placeholder="Bei AND … Bei OR …"></textarea></div>
     <div class="helps" data-help="r2"></div>
   </div>
 </section>
@@ -195,16 +195,16 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <section class="task" style="background:var(--i-t)">
   <div class="task-h"><span class="lt" style="background:var(--i)">I</span><h2>Aufgabe 2a – Untersuchen</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <ul style="margin:0;padding-left:22px">
-    <li>Schaue dir jeweils die Abfrage an und überlege kurz, was passieren wird.</li>
-    <li>Kopiere die Abfrage, führe sie aus und notiere deine Beobachtung.</li>
+    <li>Lies jeweils die Abfrage und überlege kurz, was passieren wird.</li>
+    <li>Kopiere die Abfrage, führe sie aus und bearbeite den Arbeitsauftrag darunter.</li>
   </ul>
   <div id="invList" style="display:flex;flex-direction:column;gap:12px"></div>
 </section>
 <section class="task" style="background:var(--i-t)">
-  <div class="task-h"><span class="lt" style="background:var(--i)">I</span><h2>Aufgabe 2b – Welche Bedingung passt zu welchem Datentyp?</h2></div>
-  <p style="margin:0">Du kennst die Datentypen aus der Stunde zu Tabellen. Kreuze an, welche Vergleiche für den jeweiligen Datentyp <b>sinnvoll</b> sind. Probiere bei Bedarf in InstaHub aus.</p>
-  <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Datentyp</th><th>Beispielspalte</th><th><span class="kw">=</span> / <span class="kw">&lt;&gt;</span></th><th><span class="kw">&lt;</span> / <span class="kw">&gt;</span></th><th><span class="kw">LIKE</span></th></tr></thead><tbody id="dtBody"></tbody></table></div>
-  <div><label for="dtw">Was ist dir aufgefallen? Nenne eine Besonderheit (z. B. Anführungszeichen, Datum, Wahrheitswert).</label><textarea id="dtw" data-k="dtw" placeholder="Mir ist aufgefallen …"></textarea></div>
+  <div class="task-h"><span class="lt" style="background:var(--i)">I</span><h2>Aufgabe 2b – Bedingungen und Datentypen</h2></div>
+  <p style="margin:0">Du kennst die Datentypen aus der Stunde zu Tabellen. <b>Kreuze an</b>, welche Vergleiche für den jeweiligen Datentyp <b>sinnvoll</b> sind. Probiere bei Bedarf in InstaHub aus.</p>
+  <div style="overflow-x:auto"><table class="dt"><thead><tr><th>Datentyp</th><th>Beispielspalte</th><th><span class="kw">=</span> und <span class="kw">&lt;&gt;</span></th><th><span class="kw">&lt;</span> und <span class="kw">&gt;</span></th><th><span class="kw">LIKE</span></th></tr></thead><tbody id="dtBody"></tbody></table></div>
+  <div><label for="dtw"><b>Begründe</b> deine Auswahl an einem Datentyp deiner Wahl und <b>nenne</b> eine Besonderheit (z. B. Anführungszeichen, Datum, Wahrheitswert).</label><textarea id="dtw" data-k="dtw" placeholder="Mir ist aufgefallen …"></textarea></div>
   <div class="helps" data-help="dt"></div>
 </section>
 </div>
@@ -223,8 +223,8 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <div class="panel" id="t-a4" data-label="Aufgabe 4" data-dot="M" data-col="--k">
 <section class="task" style="background:var(--k-t)">
   <div class="task-h"><span class="lt" style="background:var(--k)">M</span><h2>Aufgabe 4 – Selbst schreiben</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
-  <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; WHERE &lt;Bedingung 1&gt; AND/OR &lt;Bedingung 2&gt;;</div></div>
-  <p class="note">Muster: Eine Bedingung kann auch <b class="kw">LIKE</b> mit <b class="kw">%</b> verwenden. Die Aufgaben werden von a nach c etwas schwieriger.</p>
+  <div class="sqlrow"><div class="sql">SELECT &lt;Spalten&gt; FROM &lt;Tabelle&gt; WHERE &lt;Bedingung 1&gt; AND &lt;Bedingung 2&gt;;</div></div>
+  <p class="note">Muster: Statt <b class="kw">AND</b> kannst du auch <b class="kw">OR</b> verwenden. Eine Bedingung kann auch <b class="kw">LIKE</b> mit <b class="kw">%</b> verwenden. Die Aufgaben werden von a nach c etwas schwieriger.</p>
   <div id="makeBox" style="display:flex;flex-direction:column;gap:14px"></div>
 </section>
 </div>
@@ -233,7 +233,7 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <section class="task" style="background:#E4E7EC">
   <div class="task-h"><h2>Übungen – Antworten aus der Datenbank</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
   <ul style="margin:0;padding-left:22px">
-    <li>Beantworte die Fragen mit einer Abfrage. Notiere jeweils deine Abfrage und deine Antwort.</li>
+    <li>Bearbeite die Aufträge mit einer Abfrage. Notiere jeweils deine Abfrage und dein Ergebnis.</li>
     <li>Bearbeite die Übungen 1 bis 4. Übung 5 mit <b>*</b> ist für Profis.</li>
     <li>Hinweis: Die Namen der Tabellen und Spalten findest du unter dem InstaHub-SQL-Eingabefeld.</li>
   </ul>
@@ -245,7 +245,7 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
 <section class="export" id="exportSec">
   <h2>Abgabe als PDF</h2>
   <p>Wenn du fertig bist: Klicke auf <b>PDF erstellen</b>. Wähle im Druckfenster als Ziel <b>„Als PDF speichern“</b> und lade die Datei im LMS hoch. Der Dateiname wird automatisch vorgeschlagen.</p>
-  <div><label for="refl">Was habe ich heute gelernt – und was ist mir noch unklar?</label><textarea id="refl" data-k="refl"></textarea></div>
+  <div><label for="refl"><b>Fasse zusammen</b>, was du heute gelernt hast, und <b>nenne</b>, was dir noch unklar ist.</label><textarea id="refl" data-k="refl"></textarea></div>
   <div style="display:flex;flex-wrap:wrap;gap:10px"><button class="solid" id="pdf">PDF erstellen</button><button class="danger" id="resetBtn">Alles löschen und neu beginnen</button></div>
   <p class="note" id="exportMsg"></p>
 </section>
@@ -274,10 +274,10 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 const XR=[['lena_liest','Düsseldorf','172'],['tom.tanzt','Düsseldorf','165'],['bergfex','Zürich','190'],['hafenkind','Hamburg','168']];
 const XA=[true,false,false,false], XO=[true,true,true,false];
 const INV=[
-  {k:'i1',t:'I1 · OR genauer ansehen',sql:"SELECT username, gender, city FROM users WHERE gender = 'female' OR city = 'Berlin';",q:'Warum erscheinen auch Nutzer, die nicht female sind? Was müsstest du ändern, damit nur Frauen aus Berlin erscheinen?'},
-  {k:'i2',t:'I2 · Ein neues Wort: LIKE',sql:"SELECT username FROM users WHERE username LIKE 'b%';",q:'Was haben alle Benutzernamen gemeinsam? Was bedeutet das Zeichen % ?'},
-  {k:'i3',t:'I3 · Das % an einer anderen Stelle',sql:"SELECT username FROM users WHERE username LIKE '%foto%';",q:'Was ändert sich, wenn das % vorne und hinten steht?'},
-  {k:'i4',t:'I4 · Am Ende',sql:"SELECT DISTINCT city FROM users WHERE city LIKE '%en';",q:'Welche Städte erscheinen? Beschreibe, was \'%en\' bedeutet. (DISTINCT zeigt jede Stadt nur einmal.)'}
+  {k:'i1',t:'I1 · OR genauer ansehen',sql:"SELECT username, gender, city FROM users WHERE gender = 'female' OR city = 'Berlin';",q:'Erkläre, warum auch Nutzer erscheinen, die nicht female sind. Gib an, wie du die Abfrage ändern musst, damit nur Frauen aus Berlin erscheinen.'},
+  {k:'i2',t:'I2 · Ein neues Wort: LIKE',sql:"SELECT username FROM users WHERE username LIKE 'b%';",q:'Beschreibe, was alle Benutzernamen gemeinsam haben. Erkläre die Bedeutung des Zeichens %.'},
+  {k:'i3',t:'I3 · Das % an einer anderen Stelle',sql:"SELECT username FROM users WHERE username LIKE '%foto%';",q:'Vergleiche mit I2: Beschreibe, was sich ändert, wenn das % vorne und hinten steht.'},
+  {k:'i4',t:'I4 · Am Ende',sql:"SELECT username, city FROM users WHERE city LIKE '%en';",q:'Nenne drei Städte aus dem Ergebnis und erkläre, wofür das Muster \'%en\' steht.'}
 ];
 const DT=[
   {n:'Ganze Zahl',ex:"centimeters",s:[1,1,0]},
@@ -292,16 +292,16 @@ const MODS=[
   {k:'mod3',t:'3c · Eine zweite Bedingung',base:"SELECT username, city FROM users WHERE city = 'Berlin';",q:'Verändere die Abfrage so, dass alle Nutzer angezeigt werden, die aus <b>Berlin oder aus Hamburg</b> kommen.'}
 ];
 const MAKES=[
-  {k:'make',t:'4a · Zwei Bedingungen',q:'Zeige <b>Benutzername, Stadt und Größe</b> aller Nutzer, die aus <b>Düsseldorf</b> kommen <b>und</b> größer als <b>175 cm</b> sind.'},
-  {k:'make2',t:'4b · Fragen in Kommentaren',q:'Zeige den <b>Text</b> aller <b>Kommentare</b>, die ein <b>Fragezeichen</b> enthalten.'},
-  {k:'make3',t:'4c · Datum und Text kombiniert',q:'Zeige <b>Benutzername, Land und Geburtstag</b> von <b>5 Nutzern</b>, die <b>vor dem 1. Januar 2007</b> geboren sind <b>und nicht</b> aus Deutschland kommen.'}
+  {k:'make',t:'4a · Zwei Bedingungen',q:'Schreibe eine Abfrage, die <b>Benutzername, Stadt und Größe</b> aller Nutzer anzeigt, die aus <b>Düsseldorf</b> kommen <b>und</b> größer als <b>175 cm</b> sind.'},
+  {k:'make2',t:'4b · Fragen in Kommentaren',q:'Schreibe eine Abfrage, die den <b>Text</b> aller <b>Kommentare</b> anzeigt, die ein <b>Fragezeichen</b> enthalten.'},
+  {k:'make3',t:'4c · Datum und Text kombiniert',q:'Schreibe eine Abfrage, die <b>Benutzername, Land und Geburtstag</b> von <b>5 Nutzern</b> anzeigt, die <b>vor dem 1. Januar 2007</b> geboren sind <b>und nicht</b> aus Deutschland kommen.'}
 ];
 const Z=[
-  {k:'z1',t:'Wie viele Nutzer kommen aus der Schweiz oder aus Österreich?'},
-  {k:'z2',t:'Welche Städte beginnen mit „B“? Nenne drei verschiedene.'},
-  {k:'z3',t:'Zeige alle Kommentare zum Foto mit der ID 1190, die das Wort „Buch“ enthalten. Wie viele sind es?'},
-  {k:'z4',t:'Welche Nutzer sind genau 180 cm groß oder kleiner als 150 cm? Nenne zwei.'},
-  {k:'z5',s:' *',opt:true,t:'Neben % gibt es bei LIKE noch den Unterstrich _ . Er steht für genau ein Zeichen. Finde alle Benutzernamen, die genau 5 Zeichen lang sind.'}
+  {k:'z1',t:'Ermittle, wie viele Nutzer aus der Schweiz oder aus Österreich kommen.'},
+  {k:'z2',t:'Nenne drei verschiedene Städte, die mit „B“ beginnen.'},
+  {k:'z3',t:'Ermittle, wie viele Kommentare zum Foto mit der ID 1190 das Wort „Buch“ enthalten.'},
+  {k:'z4',t:'Nenne zwei Nutzer, die genau 180 cm groß oder kleiner als 150 cm sind.'},
+  {k:'z5',s:' *',opt:true,t:'Neben % gibt es bei LIKE noch den Unterstrich _ . Er steht für genau ein Zeichen. Ermittle alle Benutzernamen, die genau 5 Zeichen lang sind.'}
 ];
 const HELP={
   p:{title:'Vorhersage',h:['AND heißt „und“, OR heißt „oder“. Prüfe für jeden Datensatz beide Bedingungen einzeln: Kommt er aus Düsseldorf? Ist er größer als 170?']},
@@ -318,7 +318,7 @@ const HELP={
   make2:{title:'Aufgabe 4b',h:['Die Kommentare stehen in der Tabelle comments, der Text in der Spalte body.','Das Fragezeichen darf irgendwo im Text stehen: LIKE mit % vorne und hinten.'],sol:"SELECT body FROM comments WHERE body LIKE '%?%';"},
   make3:{title:'Aufgabe 4c',h:['Zerlege die Aufgabe: 1. Bedingung zum Datum, 2. Bedingung zum Land, 3. nur 5 Zeilen. Beide Bedingungen sollen gelten.','birthday < \'2007-01-01\' AND country <> \'Deutschland\', danach LIMIT 5.'],sol:"SELECT username, country, birthday FROM users WHERE birthday < '2007-01-01' AND country <> 'Deutschland' LIMIT 5;"},
   z1:{title:'Übung 1',h:['Das Land steht in der Spalte country. Eine der beiden Bedingungen reicht.','Zähle die Zeilen im Ergebnis.'],sol:"SELECT username, country FROM users WHERE country = 'Schweiz' OR country = 'Österreich';"},
-  z2:{title:'Übung 2',h:['Die Stadt steht in der Spalte city. Welches Muster passt zu „beginnt mit B“?','Mit DISTINCT erscheint jede Stadt nur einmal: SELECT DISTINCT city …'],sol:"SELECT DISTINCT city FROM users WHERE city LIKE 'B%';"},
+  z2:{title:'Übung 2',h:['Die Stadt steht in der Spalte city. Welches Muster passt zu „beginnt mit B“?','Lass dir nur die Spalte city anzeigen. Städte, die mehrfach vorkommen, zählst du nur einmal.'],sol:"SELECT city FROM users WHERE city LIKE 'B%';"},
   z3:{title:'Übung 3',h:['Zwei Bedingungen: das richtige Foto und das Wort im Text. Beide sollen gelten.','photo_id = 1190 AND body LIKE \'%Buch%\''],sol:"SELECT body FROM comments WHERE photo_id = 1190 AND body LIKE '%Buch%';"},
   z4:{title:'Übung 4',h:['Zwei Bedingungen mit Zahlen. Muss ein Nutzer beide erfüllen?','centimeters = 180 OR centimeters < 150'],sol:'SELECT username, centimeters FROM users WHERE centimeters = 180 OR centimeters < 150;'},
   z5:{title:'Übung 5 *',h:['Jeder Unterstrich steht für genau ein Zeichen. Wie viele brauchst du für 5 Zeichen?','Fünf Unterstriche in Anführungszeichen, ohne %.'],sol:"SELECT username FROM users WHERE username LIKE '_____';"}
@@ -483,10 +483,10 @@ function buildPrint(){
   let h=`<h1>AB 4 – Bedingungen verknüpfen und Muster suchen</h1><div class="meta">${esc(dat)} · Informatik WPU 10 · SQL mit InstaHub</div>`;
   h+=`<h2>Aufgabe 1 – Predict und Run</h2><table><tr><th>username</th><th>bleibt bei AND (meine Vorhersage)</th><th>bleibt bei OR (meine Vorhersage)</th></tr>`;
   XR.forEach((r,j)=>{h+=`<tr><td>${esc(r[0])}</td><td style="text-align:center">${S.pa[j]?'✓':'–'}</td><td style="text-align:center">${S.po[j]?'✓':'–'}</td></tr>`;});
-  h+=`</table><div class="q">Welche Abfrage liefert mehr Datensätze? Warum?</div><div class="ans">${A('r1')}</div><div class="q">Regel AND / OR</div><div class="ans">${A('r2')}</div>`;
+  h+=`</table><div class="q">Vergleich der Anzahl und Begründung</div><div class="ans">${A('r1')}</div><div class="q">Regel für AND und OR</div><div class="ans">${A('r2')}</div>`;
   h+=`<h2>Aufgabe 2 – Investigate</h2>`;
   INV.forEach(x=>{h+=`<div class="q">${esc(x.t)}: <span class="mono">${esc(x.sql)}</span> – ${esc(x.q)}</div><div class="ans">${A(x.k)}</div>`;});
-  h+=`<div class="q">2b · Datentypen und Bedingungen</div><table><tr><th>Datentyp</th><th>= / &lt;&gt;</th><th>&lt; / &gt;</th><th>LIKE</th></tr>`;
+  h+=`<div class="q">2b · Datentypen und Bedingungen</div><table><tr><th>Datentyp</th><th>= und &lt;&gt;</th><th>&lt; und &gt;</th><th>LIKE</th></tr>`;
   DT.forEach((d,i)=>{h+=`<tr><td>${esc(d.n)}</td>${[0,1,2].map(j=>`<td style="text-align:center">${S.dt[i][j]?'✓':'–'}</td>`).join('')}</tr>`;});
   h+=`</table><div class="ans">${A('dtw')}</div>`;
   h+=`<h2>Aufgabe 3 – Modify</h2>`;MODS.forEach(x=>{h+=`<div class="q">${esc(x.t)}</div><div class="ans mono">${A(x.k)}</div>`;});
