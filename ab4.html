@@ -154,6 +154,29 @@ select{font:16px var(--sans);border:1.5px solid #8A909A;border-radius:10px;paddi
   <nav class="tabs" role="tablist" aria-label="Aufgaben" id="tabs"></nav>
 </header>
 <main>
+<div class="panel" id="t-ein" data-label="Einstieg">
+<section class="task" style="background:var(--panel)">
+  <div class="task-h"><h2>Einstieg – Können wir das schon?</h2><a class="ihlink" href="https://lily2627.instahub.org/sql" target="instahub">InstaHub-SQL öffnen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+  <div style="display:flex;flex-direction:column;gap:8px;background:var(--r-t);border:1.5px solid var(--r);border-radius:12px;padding:14px 16px">
+    <p style="margin:0"><b>Jonas sucht in InstaHub:</b></p>
+    <ol style="margin:0;padding-left:22px"><li>einen Nutzer, in dessen Benutzernamen <b>welt</b> vorkommt,</li><li>Leute aus <b>Düsseldorf</b>, die <b>größer als 170 cm</b> sind (für sein Basketballteam).</li></ol>
+    <p style="margin:0">Kopiere <b>deine</b> Abfrage (A, B oder C), führe sie in InstaHub-SQL aus und <b>beurteile</b>, ob sie Jonas hilft. <b>Begründe</b> kurz.</p>
+  </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--p)">A</span>Abfrage A</h3>
+      <div class="sqlrow"><div class="sql">SELECT username FROM users WHERE username = &#39;welt&#39;;</div><button class="copy" data-sql="SELECT username FROM users WHERE username = &#39;welt&#39;;">Kopieren</button></div>
+    </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--r)">B</span>Abfrage B</h3>
+      <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39;;</div><button class="copy" data-sql="SELECT username, city, centimeters FROM users WHERE city = &#39;Düsseldorf&#39;;">Kopieren</button></div>
+    </div>
+    <div class="sub" style="gap:10px">
+      <h3 style="display:flex;align-items:center;gap:10px;margin:0"><span class="lt" style="background:var(--i)">C</span>Abfrage C</h3>
+      <div class="sqlrow"><div class="sql">SELECT username, city, centimeters FROM users WHERE centimeters &gt; 170;</div><button class="copy" data-sql="SELECT username, city, centimeters FROM users WHERE centimeters &gt; 170;">Kopieren</button></div>
+    </div>
+</section>
+</div>
+
 <div class="panel" id="t-a1" data-label="Aufgabe 1" data-dot="P,R" data-col="--p,--r">
 <p class="note">Du arbeitest alle Aufgaben allein durch. Dein Stand wird automatisch in diesem Browser gespeichert.</p>
 <section class="task" style="background:var(--p-t)">
